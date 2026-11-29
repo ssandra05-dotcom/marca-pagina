@@ -1,0 +1,957 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf5f8"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
+</head><body>
+<title>Marca-página</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Young+Serif&display=swap">
+<style>
+/* Layout: estante de livros (biblioteca) → página do livro → leitor em tela cheia, estilo e-reader.
+   Paleta: rosa + lavanda sobre papel rosado; temas alternativos trocam só os tokens. */
+:root{
+  --bg:#fbf5f8; --surface:#ffffff; --surface-2:#f6ebf2; --line:#ecdae6;
+  --ink:#3b2a3c; --ink-soft:#7c667b; --accent:#c4628f; --accent-2:#9580c8; --on-accent:#ffffff;
+  --paper:#fdf8fa; --paper-ink:#372837; --paper-soft:#9a8599;
+  --hl-amarelo:rgba(255,209,92,.55); --hl-rosa:rgba(255,145,190,.45); --hl-lilas:rgba(170,145,255,.42); --hl-menta:rgba(110,214,168,.45); --hl-azul:rgba(125,185,255,.45);
+  --tc-rosa:#c23f7c; --tc-roxo:#7552c2; --tc-verde:#23845f; --tc-azul:#2f68bd; --tc-laranja:#c15e1c;
+  --wa-bg:#efe6dc; --wa-dot:rgba(120,90,60,.08); --wa-head:#f6f1ec; --wa-me:#dcf7c9; --wa-them:#ffffff; --wa-ink:#1f2a24; --wa-meta:#6f7c74; --wa-tick:#3aa0e0;
+  --sms-me:#3b8ef5; --sms-me-ink:#fff; --sms-them:#e9e9ee;
+  --card-shadow:0 1px 2px rgba(80,40,70,.06),0 6px 18px rgba(80,40,70,.07);
+  --f-ui:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Young Serif",Georgia,"Times New Roman",serif;
+  --f-read:"Literata",Georgia,serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]):not([data-app-theme]){
+  --bg:#1c161e; --surface:#251d28; --surface-2:#2e2433; --line:#3c3042;
+  --ink:#f0e4ef; --ink-soft:#b8a3b7; --accent:#e894bf; --accent-2:#b8a3ef; --on-accent:#2a1726;
+  --paper:#19141b; --paper-ink:#e8dbe7; --paper-soft:#9b889b;
+  --hl-amarelo:rgba(230,180,60,.38); --hl-rosa:rgba(240,110,170,.35); --hl-lilas:rgba(150,120,250,.38); --hl-menta:rgba(80,190,140,.35); --hl-azul:rgba(90,150,240,.38);
+  --tc-rosa:#ff8cc0; --tc-roxo:#bfa4ff; --tc-verde:#73d6a8; --tc-azul:#8bbcff; --tc-laranja:#ffab72;
+  --wa-bg:#0d1418; --wa-dot:rgba(255,255,255,.035); --wa-head:#1f2c33; --wa-me:#0f5c4c; --wa-them:#1f2c33; --wa-ink:#e9edef; --wa-meta:#8fa0a8; --wa-tick:#53bdeb;
+  --sms-me:#2f7fe6; --sms-them:#2c2c30; --card-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark;
+}}
+:root[data-theme="dark"]:not([data-app-theme]), :root[data-app-theme="noite"]{
+  --bg:#1c161e; --surface:#251d28; --surface-2:#2e2433; --line:#3c3042;
+  --ink:#f0e4ef; --ink-soft:#b8a3b7; --accent:#e894bf; --accent-2:#b8a3ef; --on-accent:#2a1726;
+  --paper:#19141b; --paper-ink:#e8dbe7; --paper-soft:#9b889b;
+  --hl-amarelo:rgba(230,180,60,.38); --hl-rosa:rgba(240,110,170,.35); --hl-lilas:rgba(150,120,250,.38); --hl-menta:rgba(80,190,140,.35); --hl-azul:rgba(90,150,240,.38);
+  --tc-rosa:#ff8cc0; --tc-roxo:#bfa4ff; --tc-verde:#73d6a8; --tc-azul:#8bbcff; --tc-laranja:#ffab72;
+  --wa-bg:#0d1418; --wa-dot:rgba(255,255,255,.035); --wa-head:#1f2c33; --wa-me:#0f5c4c; --wa-them:#1f2c33; --wa-ink:#e9edef; --wa-meta:#8fa0a8; --wa-tick:#53bdeb;
+  --sms-me:#2f7fe6; --sms-them:#2c2c30; --card-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark;
+}
+:root[data-app-theme="rosa"]{ color-scheme:light }
+:root[data-app-theme="sepia"]{
+  --bg:#f3eadb; --surface:#fbf5ea; --surface-2:#ece0cb; --line:#e0d1b8;
+  --ink:#45362a; --ink-soft:#7d6a56; --accent:#b0663f; --accent-2:#8c7a52; --on-accent:#fff;
+  --paper:#f5ecdc; --paper-ink:#3f3022; --paper-soft:#8f7b64; color-scheme:light;
+}
+:root[data-app-theme="menta"]{
+  --bg:#eff7f3; --surface:#ffffff; --surface-2:#e1f0e9; --line:#cfe5da;
+  --ink:#213b35; --ink-soft:#5b776f; --accent:#3f9a7f; --accent-2:#6d9bd0; --on-accent:#fff;
+  --paper:#f5fbf8; --paper-ink:#1f3530; --paper-soft:#7c968e; color-scheme:light;
+}
+:root[data-app-theme="pessego"]{
+  --bg:#fdf2ea; --surface:#fffaf6; --surface-2:#f8e4d6; --line:#f0d6c4;
+  --ink:#472d24; --ink-soft:#85645a; --accent:#d77a58; --accent-2:#c79a6c; --on-accent:#fff;
+  --paper:#fff8f2; --paper-ink:#41291f; --paper-soft:#a08376; color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.view{min-height:100%}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 48px}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.soft{background:var(--surface-2);border-color:transparent}
+.btn.danger{color:#c0392b;border-color:color-mix(in srgb,#c0392b 35%,var(--line))}
+.btn.sm{padding:6px 12px;font-size:13px}
+.icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:inherit}
+.icon-btn:hover{background:var(--surface-2)}
+.icon-btn svg,.btn svg{width:20px;height:20px;flex:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ---------- biblioteca ---------- */
+.lib-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
+.brand{font-family:var(--f-display);font-weight:400;font-size:30px;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand .ribbon{width:14px;height:26px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);border-radius:2px 2px 0 0}
+.sub{color:var(--ink-soft);margin:2px 0 0;font-size:14px}
+.lib-actions{margin:18px 0 10px}
+.continue{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:14px 0 6px;box-shadow:var(--card-shadow);cursor:pointer;text-align:left;width:100%}
+.continue .mini-cover{width:52px;height:72px;border-radius:6px;flex:none}
+.continue .k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:800}
+.continue .t{font-family:var(--f-display);font-size:18px;line-height:1.2}
+.bar{height:5px;background:var(--surface-2);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:9px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--ink-soft)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .x{margin-left:6px;opacity:.6;border:0;background:none;padding:0}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 14px;margin-top:10px}
+.book{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cover{aspect-ratio:2/3;max-width:100%;width:100%;border-radius:6px 10px 10px 6px;position:relative;overflow:hidden;box-shadow:var(--card-shadow);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#3a2436}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:9px;background:rgba(0,0,0,.08)}
+.cover .ct{font-family:var(--f-display);font-size:17px;line-height:1.15;position:relative;text-wrap:balance;overflow-wrap:anywhere}
+.cover .ca{font-size:12px;opacity:.75;position:relative;margin-top:4px}
+.cover .kind{position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.65);padding:2px 7px;border-radius:9px}
+.book .meta{font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between}
+.empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--ink-soft)}
+
+/* ---------- página do livro ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px;padding:6px 0}
+.topbar h2{font-size:16px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:end;margin:8px 0 20px}
+.hero .cover{width:120px}
+.hero h1{font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.1;margin:0 0 4px;text-wrap:balance;overflow-wrap:anywhere}
+.section{margin-top:26px}
+.section h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.synopsis{width:100%;min-height:64px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;resize:vertical}
+.chlist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.chrow{display:flex;align-items:center;gap:12px;padding:12px 8px 12px 14px;border-top:1px solid var(--line)}
+.chrow:first-child{border-top:0}
+.chrow .n{font-family:var(--f-display);color:var(--accent);width:26px;flex:none;font-variant-numeric:tabular-nums}
+.chrow .tt{flex:1;min-width:0;background:none;border:0;text-align:left;padding:0}
+.chrow .tt b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chrow .tt small{color:var(--ink-soft)}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.char{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0}
+.char .nm{font-weight:800}
+.char .rl{font-size:12px;color:var(--accent);font-weight:700}
+.char .ds{font-size:13px;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;background-size:cover;background-position:center;font-size:16px}
+.av.sm{width:30px;height:30px;font-size:12px}
+.notes-list{display:flex;flex-direction:column;gap:10px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;display:block;width:100%}
+.note q{font-family:var(--f-read);display:block;quotes:none;border-left:4px solid var(--hlc,var(--accent));padding-left:10px}
+.note .nt{margin-top:6px;font-size:13.5px}
+.note small{color:var(--ink-soft);display:block;margin-top:6px}
+
+/* ---------- leitor ---------- */
+#reader{position:fixed;inset:0;background:var(--paper);color:var(--paper-ink);z-index:20;overflow:hidden}
+#reader[hidden]{display:none}
+#vp{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 30px);bottom:calc(env(safe-area-inset-bottom,0px) + 30px);overflow:hidden}
+#vp.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#content{font-family:var(--rf,var(--f-read));font-size:var(--fs,19px);line-height:var(--lh,1.6);text-align:var(--ta,justify);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+#content.paged{height:100%;width:var(--colw);margin:0 var(--m);column-width:var(--colw);column-gap:calc(var(--m) * 2);column-fill:auto;transition:transform .28s ease}
+#content.flow{max-width:36em;margin:0 auto;padding:8px max(var(--m),env(safe-area-inset-left,0px)) 40px}
+@media (prefers-reduced-motion:reduce){#content.paged{transition:none}}
+#content p{margin:0 0 .35em;text-indent:1.3em}
+#content p.first,#content .pov+p,#content .brk+p,#content .chtitle+p{text-indent:0}
+#content blockquote{margin:.6em 0 .6em 1em;font-style:italic;color:var(--paper-soft)}
+.chtitle{text-align:center;margin:1.2em 0 1.6em;break-after:avoid}
+.chtitle .lbl{font-family:var(--f-ui);font-size:.62em;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.chtitle h1{font-family:var(--f-display);font-weight:400;font-size:1.55em;line-height:1.15;margin:.25em 0 0;text-wrap:balance}
+.chtitle .orn{color:var(--accent-2);margin-top:.5em;letter-spacing:.4em}
+.pov{text-align:center;font-family:var(--f-ui);font-weight:800;letter-spacing:.24em;font-size:.72em;color:var(--accent);margin:1.6em 0 1em;break-after:avoid;text-indent:0!important}
+.pov::before,.pov::after{content:"";display:inline-block;width:2.2em;height:1px;background:currentColor;opacity:.45;vertical-align:middle;margin:0 .8em}
+.brk{text-align:center;color:var(--accent-2);margin:1em 0;letter-spacing:.6em;text-indent:0}
+.chend{text-align:center;margin:2.4em 0 1em;break-inside:avoid;font-family:var(--f-ui);font-size:.8em;color:var(--paper-soft)}
+.chend .btn{margin-top:10px}
+mark.hl{color:inherit;border-radius:3px;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:transparent;cursor:pointer}
+mark.bg-amarelo{background:var(--hl-amarelo)} mark.bg-rosa{background:var(--hl-rosa)} mark.bg-lilas{background:var(--hl-lilas)} mark.bg-menta{background:var(--hl-menta)} mark.bg-azul{background:var(--hl-azul)}
+mark.tc-rosa{color:var(--tc-rosa)} mark.tc-roxo{color:var(--tc-roxo)} mark.tc-verde{color:var(--tc-verde)} mark.tc-azul{color:var(--tc-azul)} mark.tc-laranja{color:var(--tc-laranja)}
+mark.hl.tc-only{text-decoration:none}
+mark.hl.has-note{border-bottom:2px dotted var(--accent)}
+
+.r-top,.r-bot{position:absolute;left:0;right:0;font-size:12px;color:var(--paper-soft);display:flex;align-items:center;justify-content:space-between;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none;font-variant-numeric:tabular-nums}
+.r-top{top:env(safe-area-inset-top,0px);height:30px}
+.r-bot{bottom:env(safe-area-inset-bottom,0px);height:30px}
+.r-top span,.r-bot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.dogear{position:absolute;top:env(safe-area-inset-top,0px);right:max(18px,env(safe-area-inset-right,0px));width:16px;height:26px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);z-index:2;pointer-events:none}
+.chrome{position:absolute;left:0;right:0;z-index:4;background:var(--surface);color:var(--ink);box-shadow:var(--card-shadow);transition:transform .2s ease,opacity .2s;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.chrome.top{top:0;padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;gap:2px}
+.chrome.top .ttl{flex:1;min-width:0;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.chrome.bot{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px);padding-top:8px}
+.chrome.bot .row{justify-content:space-between;flex-wrap:nowrap}
+.chrome.bot input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+.chrome.bot .pg{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-width:68px;text-align:center}
+#reader.ui-hidden .chrome.top{transform:translateY(-110%);opacity:0;pointer-events:none}
+#reader.ui-hidden .chrome.bot{transform:translateY(110%);opacity:0;pointer-events:none}
+
+#selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(40,10,40,.22);padding:8px 10px;display:flex;flex-direction:column;gap:8px;width:min(420px,calc(100vw - 24px))}
+#selbar .row{flex-wrap:nowrap;justify-content:space-between;gap:6px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);flex:none;padding:0}
+.dot.on{box-shadow:0 0 0 2px var(--ink)}
+.dot.amarelo{background:#ffd45e}.dot.rosa{background:#ff9cc6}.dot.lilas{background:#b9a3ff}.dot.menta{background:#7fdcb3}.dot.azul{background:#8cc4ff}
+.tdot{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-family:var(--f-display);font-size:16px;flex:none;padding:0}
+.tdot.rosa{color:var(--tc-rosa)}.tdot.roxo{color:var(--tc-roxo)}.tdot.verde{color:var(--tc-verde)}.tdot.azul{color:var(--tc-azul)}.tdot.laranja{color:var(--tc-laranja)}
+.tdot.on{box-shadow:0 0 0 2px var(--ink)}
+.selbtn{border:0;background:var(--surface-2);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.selbtn svg{width:16px;height:16px}
+
+/* ---------- conversas ---------- */
+.chat{break-inside:avoid;text-indent:0;text-align:left;margin:1.1em auto;max-width:25em;border-radius:16px;background:var(--wa-bg);background-image:radial-gradient(var(--wa-dot) 1.2px,transparent 1.3px);background-size:14px 14px;font-family:var(--f-ui);font-size:max(14px,.78em);line-height:1.35;color:var(--wa-ink);box-shadow:var(--card-shadow);hyphens:manual}
+.chat .head{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--wa-head);border-radius:16px 16px 0 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.chat .head b{display:block;font-size:14px}
+.chat .head small{color:var(--wa-meta);font-size:11.5px}
+.chat .msgs{padding:10px 10px 12px;display:flex;flex-direction:column;gap:4px}
+.msg{max-width:82%;padding:6px 9px 5px;border-radius:10px;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.13);overflow-wrap:anywhere}
+.msg.them{align-self:flex-start;background:var(--wa-them);border-top-left-radius:3px}
+.msg.me{align-self:flex-end;background:var(--wa-me);border-top-right-radius:3px}
+.msg.cont{border-radius:10px;margin-top:-1px}
+.msg .from{font-size:12px;font-weight:800;display:block;margin-bottom:1px}
+.msg .tm{float:right;font-size:10.5px;color:var(--wa-meta);margin:6px 0 -3px 10px;white-space:nowrap}
+.msg .tm .tk{color:var(--wa-tick);margin-left:3px;letter-spacing:-3px}
+.sys{align-self:center;background:var(--wa-head);color:var(--wa-meta);font-size:11.5px;padding:3px 10px;border-radius:8px;margin:4px 0;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.chat.sms{background:var(--surface);background-image:none;color:var(--ink)}
+.chat.sms .head{background:var(--surface-2);flex-direction:column;gap:4px;text-align:center}
+.chat.sms .msg{box-shadow:none;border-radius:18px;padding:7px 12px}
+.chat.sms .msg.me{background:var(--sms-me);color:var(--sms-me-ink)}
+.chat.sms .msg.them{background:var(--sms-them);color:var(--ink)}
+.chat.sms .msg .tm{display:none}
+.chat.sms .stamp{text-align:right;font-size:11px;color:var(--ink-soft);padding-right:4px}
+.post{break-inside:avoid;text-indent:0;text-align:left;margin:1.1em auto;max-width:25em;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;font-family:var(--f-ui);font-size:max(14px,.78em);line-height:1.4;box-shadow:var(--card-shadow);hyphens:manual;overflow-wrap:anywhere}
+.post .ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.post .ph b{font-size:14px}
+.ig .ring{padding:2px;border-radius:50%;background:conic-gradient(#f9c74f,#f8961e,#f3722c,#c43c8a,#7b5bd6,#f9c74f)}
+.ig .ring .av{border:2px solid var(--surface)}
+.ig .photo{aspect-ratio:1/1;max-width:100%;background:linear-gradient(135deg,var(--hl-rosa),var(--hl-lilas),var(--hl-azul));display:grid;place-items:center;padding:18%;text-align:center;font-family:var(--f-read);font-style:italic;color:var(--ink);font-size:1.05em}
+.ig .acts{display:flex;gap:14px;padding:10px 12px 2px}
+.ig .acts svg{width:22px;height:22px}
+.ig .bd{padding:4px 12px 12px}
+.ig .bd p,.tw p{margin:3px 0!important;text-indent:0!important}
+.ig .cm{color:var(--ink-soft)}
+.tw{padding:12px 14px}
+.tw .ph{padding:0 0 6px}
+.tw .hd small{color:var(--ink-soft)}
+.tw .tx{font-size:1.05em;margin:4px 0 8px;white-space:pre-wrap}
+.tw .stats{display:flex;gap:18px;color:var(--ink-soft);font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.tw .rp{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;display:flex;gap:8px}
+
+/* ---------- sheets ---------- */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(30,10,30,.38);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--surface);color:var(--ink);width:min(640px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:8px max(18px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(18px,env(safe-area-inset-right,0px));animation:up .2s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.5}}
+@media (min-width:700px){.overlay{align-items:center}.sheet{border-radius:22px;max-height:84vh}}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.sheet h2{font-family:var(--f-display);font-weight:400;font-size:22px;margin:4px 0 12px}
+.sheet label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:14px 0 6px}
+.sheet input[type=text],.sheet textarea,.sheet select{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px}
+.sheet textarea{min-height:120px;resize:vertical;font-family:var(--f-ui)}
+.sheet textarea.big{min-height:42vh;font-size:14px}
+.sheet .foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.hint{font-size:13px;color:var(--ink-soft);margin:6px 0}
+.seg{display:flex;background:var(--surface-2);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 6px;font-weight:700;font-size:13px;min-width:0}
+.seg button.on{background:var(--surface);box-shadow:var(--card-shadow)}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.themes button{border:1px solid var(--line);border-radius:12px;padding:10px 6px;font-weight:700;font-size:13px}
+.themes button.on{box-shadow:0 0 0 2px var(--accent)}
+.fonts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.fonts button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;font-size:17px}
+.fonts button.on{box-shadow:0 0 0 2px var(--accent)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper input{flex:1;accent-color:var(--accent)}
+.stepper output{min-width:42px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.toc a{display:flex;gap:10px;padding:11px 4px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.toc a.on{color:var(--accent);font-weight:800}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches button{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
+.swatches button.on{box-shadow:0 0 0 2px var(--ink)}
+.prompt-box{white-space:pre-wrap;font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;max-height:34vh;overflow:auto;font-family:ui-monospace,Menlo,monospace}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 80px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:90;font-size:14px;max-width:calc(100vw - 32px);text-align:center}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.preview-note{font-size:12.5px;color:var(--ink-soft);background:var(--surface-2);border-radius:12px;padding:8px 12px;margin-top:10px}
+@media (max-width:420px){.hero{grid-template-columns:96px 1fr;gap:14px}.hero .cover{width:96px}.hero h1{font-size:23px}.brand{font-size:26px}}
+</style>
+
+<div id="app"></div>
+<div id="reader" hidden></div>
+
+<script>
+"use strict";
+/* ================= utilidades ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function md(s){let h=esc(s);h=h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^\w*])\*(?=\S)(.+?)\*(?!\w)/g,'$1<em>$2</em>').replace(/(^|[\s(“"—])_(?=\S)(.+?)_(?=[\s.,!?;:)”"—]|$)/g,'$1<em>$2</em>');return h}
+const plain=s=>String(s||'').replace(/\*\*|\*|__/g,'');
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const COVERS=[['#ffd1e3','#d9c8ff'],['#ffe0c7','#ffc3d8'],['#cdeedd','#c9defa'],['#e3d5ff','#ffd6ea'],['#fff0b8','#ffcfd9'],['#cfe7ff','#e6d4ff'],['#ffd9cc','#f9e6b8']];
+const coverBg=b=>{const c=COVERS[hash(b.id+b.title)%COVERS.length];return `linear-gradient(160deg,${c[0]},${c[1]})`};
+const CHAR_COLORS=['#d9779f','#9a7fd6','#4fae88','#e48c5c','#5f98d6','#c9a23f','#c26fc6','#6aa7a3'];
+const titleCase=s=>s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const initials=n=>plain(n).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+const fmtDate=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+const IC={
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+ bm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+ bmf:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+ aa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l5-13 5 13M4.8 14.5h6.4M14 19l3.5-8.5L21 19M15 16.5h5"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
+ full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>',
+ paste:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h2"/></svg>',
+ spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>',
+ note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>',
+};
+function toast(msg,ms=2200){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),ms)}
+async function copyText(txt,fallbackEl){try{await navigator.clipboard.writeText(txt);toast('Copiado!');return true}catch(e){if(fallbackEl){const r=document.createRange();r.selectNodeContents(fallbackEl);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Selecionei o texto: toque em Copiar.');return false}}
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=()=>res();s.onerror=()=>rej(new Error('Sem internet para carregar o leitor deste formato.'));document.head.appendChild(s)})}
+
+/* ================= armazenamento (só no aparelho) ================= */
+const DB={db:null,mem:new Map(),kv:new Map(),
+ async open(){try{this.db=await new Promise((res,rej)=>{const r=indexedDB.open('marca-pagina',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('books',{keyPath:'id'});d.createObjectStore('kv')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){this.db=null}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}},
+ req(store,mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction(store,mode);const q=fn(t.objectStore(store));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+ async all(){if(this.db)try{return await this.req('books','readonly',s=>s.getAll())}catch(e){}return [...this.mem.values()]},
+ async put(b){this.mem.set(b.id,b);if(this.db)try{await this.req('books','readwrite',s=>s.put(b))}catch(e){console.warn(e);toast('Não consegui salvar (memória cheia?)')}},
+ async del(id){this.mem.delete(id);if(this.db)try{await this.req('books','readwrite',s=>s.delete(id))}catch(e){}},
+ async get(k){if(this.db)try{const v=await this.req('kv','readonly',s=>s.get(k));if(v!==undefined)return v}catch(e){}try{const v=localStorage.getItem('mp:'+k);if(v)return JSON.parse(v)}catch(e){}return this.kv.get(k)},
+ async set(k,v){this.kv.set(k,v);try{localStorage.setItem('mp:'+k,JSON.stringify(v))}catch(e){}if(this.db)try{await this.req('kv','readwrite',s=>s.put(v,k))}catch(e){}},
+};
+const saveTimers={};
+function saveBook(b,delay=0){b.updated=Date.now();clearTimeout(saveTimers[b.id]);if(!delay)return DB.put(b);saveTimers[b.id]=setTimeout(()=>DB.put(b),delay)}
+
+/* ================= leitura do texto (formato do Claude + texto livre) ================= */
+const CHAT_RE=/^\[(whatsapp|wpp|zap|sms|imessage|mensagens|instagram|insta|tweet|twitter|x)\s*(?::\s*(.*?))?\]$/i;
+function isChapterLine(L){return /^#\s+\S/.test(L)||(/^(cap[ií]tulo|chapter|cap\.)\s+[\wÀ-ú]+/i.test(L)&&L.length<90)}
+function chapterTitleOf(L){return L.replace(/^#\s+/,'').trim()}
+function isPovLine(L){if(/^#{2,4}\s+\S/.test(L))return true;const t=L.replace(/^\*\*(.*)\*\*$/,'$1').trim();return t.length<=40&&/^[\p{Lu}][\p{Lu}\s.'’&-]*$/u.test(t)&&/\p{Lu}{2}/u.test(t)&&t.split(/\s+/).length<=5}
+function povText(L){return L.replace(/^#{2,4}\s+/,'').replace(/^\*\*(.*)\*\*$/,'$1').trim()}
+function isBreak(L){return /^(\*\s*){3,}$|^(-\s*){3,}$|^(_\s*){3,}$|^(~\s*){3,}$|^[❀✿⁂•·◇◆]+(\s*[❀✿⁂•·◇◆])*$/.test(L)}
+
+function parseChatLines(kind,head,lines){
+ const parts=(head||'').split('|').map(s=>s.trim());
+ if(/insta/i.test(kind)){const b={t:'insta',user:parts[0]||'perfil',photo:'',caption:'',likes:'',comments:[]};
+  for(const l of lines){let m;if(m=l.match(/^(foto|imagem|image|photo)\s*:\s*(.*)$/i))b.photo=m[2];else if(m=l.match(/^(legenda|caption)\s*:\s*(.*)$/i))b.caption=m[2];else if(m=l.match(/^(curtidas|likes)\s*:\s*(.*)$/i))b.likes=m[2];else if(m=l.match(/^(?:coment[áa]rio\s+)?([^:]{1,40}):\s*(.+)$/i))b.comments.push({from:m[1].trim(),text:m[2]});else if(!b.caption)b.caption=l}
+  return b}
+ if(/tweet|twitter|^x$/i.test(kind)){const b={t:'tweet',name:parts[0]||'Alguém',handle:parts[1]||'@'+plain(parts[0]||'perfil').toLowerCase().replace(/\s+/g,''),text:[],likes:'',rts:'',replies:[]};
+  for(const l of lines){let m;if(m=l.match(/^(curtidas|likes)\s*:/i)){const lk=l.match(/(?:curtidas|likes)\s*:\s*([^|]+)/i),rt=l.match(/(?:reposts|retweets|rts)\s*:\s*([^|]+)/i);b.likes=lk?lk[1].trim():'';b.rts=rt?rt[1].trim():''}else if(m=l.match(/^resposta\s+([^:]{1,40}):\s*(.+)$/i))b.replies.push({from:m[1].trim(),text:m[2]});else b.text.push(l)}
+  b.text=b.text.join('\n');return b}
+ const b={t:'chat',style:/sms|imessage/i.test(kind)?'sms':'whatsapp',title:'',me:'',msgs:[]};
+ for(const p of parts){const m=p.match(/^(eu|me|dono)\s*:\s*(.+)$/i);if(m)b.me=m[2].trim();else if(!b.title)b.title=p.replace(/^(com|para)\s*:\s*/i,'')}
+ for(const l of lines){let m;
+  if(m=l.match(/^(?:-{2,}|={2,})\s*(.+?)\s*(?:-{2,}|={2,})?$/)){b.msgs.push({sys:m[1]});continue}
+  if(m=l.match(/^\[(\d{1,2}[:h]\d{2})\]\s*([^:]{1,40}):\s*(.+)$/)){b.msgs.push({from:m[2].trim(),time:m[1],text:m[3]});continue}
+  if(m=l.match(/^([^:()]{1,40}?)\s*(?:\((\d{1,2}[:h]\d{2})\))?\s*:\s*(.+)$/)){b.msgs.push({from:m[1].trim(),time:m[2]||'',text:m[3]});continue}
+  if(b.msgs.length&&!b.msgs[b.msgs.length-1].sys)b.msgs[b.msgs.length-1].text+='\n'+l;else b.msgs.push({sys:l})}
+ if(!b.title){const others=[...new Set(b.msgs.filter(x=>x.from&&x.from!==b.me).map(x=>x.from))];b.title=others.length===1?others[0]:others.slice(0,3).join(', ')}
+ return b}
+
+function parseText(raw){
+ const lines=String(raw||'').replace(/\r\n?/g,'\n').replace(/ /g,' ').split('\n');
+ const out={chapters:[],characters:[],tags:[],bookTitle:''};let cur=null;let pov='';
+ const newCh=t=>{cur={id:uid(),title:t||'',blocks:[]};out.chapters.push(cur)};
+ const push=b=>{if(!cur)newCh('');cur.blocks.push(b)};
+ const nextNonEmpty=i=>{for(let j=i+1;j<lines.length;j++)if(lines[j].trim())return lines[j].trim();return ''};
+ for(let i=0;i<lines.length;i++){let L=lines[i].trim();if(!L)continue;
+  if(/^```/.test(L))continue;
+  let m=L.match(CHAT_RE);
+  if(m){const kind=m[1],head=m[2]||'';const body=[];let j=i+1;const close=new RegExp('^\\[\\/\\s*'+kind+'\\s*\\]$','i');
+   for(;j<lines.length;j++){const x=lines[j].trim();if(close.test(x)||/^\[\/(whatsapp|wpp|zap|sms|imessage|mensagens|instagram|insta|tweet|twitter|x)\]$/i.test(x))break;if(x)body.push(x)}
+   const blk=parseChatLines(kind,head,body);if(blk.t==='chat'&&!blk.me)blk.me=pov;push(blk);i=j;continue}
+  if(/^\[personagens?\]$/i.test(L)){let j=i+1;for(;j<lines.length;j++){const x=lines[j].trim();if(/^\[\/personagens?\]$/i.test(x))break;if(!x)continue;const p=x.replace(/^[-*•]\s*/,'').split('|').map(s=>s.trim());if(p[0])out.characters.push({name:plain(p[0]),role:p[1]||'',desc:p.slice(2).join(' | ')})}i=j;continue}
+  if(m=L.match(/^\[personagem\s*:?\s*(.+)\]$/i)){const p=m[1].split('|').map(s=>s.trim());out.characters.push({name:plain(p[0]),role:p[1]||'',desc:p.slice(2).join(' | ')});continue}
+  if(m=L.match(/^\[tags?\s*:\s*(.*)\]$/i)){out.tags.push(...m[1].split(/[,;#]/).map(s=>s.trim()).filter(Boolean));continue}
+  if(isChapterLine(L)){
+   const t=chapterTitleOf(L);const nx=nextNonEmpty(i);
+   // "Capítulo 1" seguido de um título curto na linha de baixo
+   if(!cur||cur.blocks.length||cur.title)newCh(t);else cur.title=t;
+   if(/^(cap[ií]tulo|chapter)\s+[\wÀ-ú]+\.?$/i.test(t)&&nx&&nx.length<60&&!isPovLine(nx)&&!isChapterLine(nx)&&!/[.!?…]$/.test(nx)&&!/^[—–-]/.test(nx)&&!/^\[/.test(nx)){cur.sub=nx;let j=i+1;while(j<lines.length&&!lines[j].trim())j++;i=j}
+   continue}
+  if(!cur&&L.length<90&&isChapterLine(nextNonEmpty(i))&&!out.bookTitle&&!/[.!?]$/.test(L)){out.bookTitle=plain(L.replace(/^#+\s*/,''));continue}
+  if(isBreak(L)){push({t:'brk'});continue}
+  if(isPovLine(L)){pov=titleCase(povText(L));push({t:'pov',x:povText(L)});continue}
+  if(/^>\s?/.test(L)){push({t:'q',x:L.replace(/^>\s?/,'')});continue}
+  push({t:'p',x:L.replace(/^[-–]\s(?=\S)/,'— ')});
+ }
+ // mensagens escritas em prosa: "Tenho uma mensagem de Danny Novak, ...:" + linha seguinte
+ for(const ch of out.chapters){let curPov='';
+  for(let k=0;k<ch.blocks.length;k++){const b=ch.blocks[k];if(b.t==='pov')curPov=titleCase(b.x);
+   const n=ch.blocks[k+1];
+   if(b.t==='p'&&/:\s*$/.test(b.x)&&/mensage|escreveu|mandou|texto d|notifica|digitou|respondeu/i.test(b.x)&&n&&n.t==='p'&&!/^[—–"“]/.test(n.x)&&n.x.length<400){
+    const sm=b.x.match(/(?:mensage(?:m|ns)|texto|notifica[çc][ãa]o)\s+(?:nova\s+)?(?:de|do|da)\s+([\p{Lu}][\p{L}'’]+(?:\s+[\p{Lu}][\p{L}'’]+)?)/u)||b.x.match(/([\p{Lu}][\p{L}'’]+(?:\s+[\p{Lu}][\p{L}'’]+)?)\s+(?:escreveu|mandou|respondeu|digitou)/u);
+    const who=sm?sm[1]:'Mensagem';
+    const fromMe=/^(eu\s+)?(escrevo|mando|digito|respondo|envio)/i.test(b.x);
+    ch.blocks[k+1]={t:'chat',style:'whatsapp',title:fromMe?who:who,me:curPov||'Eu',msgs:[{from:fromMe?(curPov||'Eu'):who,time:'',text:n.x}],auto:true};k++}
+  }}
+ out.bookTitle=out.bookTitle||'';
+ return out}
+
+function blocksFromHTML(root){const blocks=[];
+ const inline=n=>{let s='';for(const c of n.childNodes){if(c.nodeType===3)s+=c.nodeValue.replace(/\s+/g,' ');else if(c.nodeType===1){const t=c.tagName.toLowerCase();if(t==='br')s+=' ';else if(t==='em'||t==='i'){const x=inline(c).trim();s+=x?'*'+x+'*':''}else if(t==='strong'||t==='b'){const x=inline(c).trim();s+=x?'**'+x+'**':''}else if(!/^(script|style|sup)$/.test(t))s+=inline(c)}}return s};
+ const BLOCK=/^(p|div|section|article|main|body|blockquote|li|ul|ol|h[1-6]|hr|header|footer|aside|figure|table|tbody|tr|td|center)$/;
+ const walk=(el,quote)=>{for(const c of el.children){const t=c.tagName.toLowerCase();
+  if(/^h[1-6]$/.test(t)){const x=inline(c).trim();if(x)blocks.push({t:'h',lvl:+t[1],x});}
+  else if(t==='hr')blocks.push({t:'brk'});
+  else if(t==='blockquote')walk(c,true);
+  else if(t==='p'||t==='li'||((t==='div'||t==='td')&&![...c.children].some(k=>BLOCK.test(k.tagName.toLowerCase())))){const x=inline(c).replace(/\s+/g,' ').trim();if(x)blocks.push(isBreak(x)?{t:'brk'}:{t:quote?'q':'p',x})}
+  else if(BLOCK.test(t))walk(c,quote);
+ }};walk(root,false);return blocks}
+
+/* ================= importação de arquivos ================= */
+async function importFile(file){
+ const name=file.name.replace(/\.[^.]+$/,'');const ext=(file.name.split('.').pop()||'').toLowerCase();
+ let res;
+ if(ext==='pdf')res=await readPDF(file);
+ else if(ext==='epub')res=await readEPUB(file);
+ else if(ext==='docx')res=await readDOCX(file);
+ else res=parseText(await file.text());
+ const book=newBookFrom(res,{title:res.bookTitle||res.title||name,author:res.author||'',kind:(ext==='pdf'||ext==='epub')?'livro':'fanfic',source:ext});
+ return book}
+
+async function readPDF(file){
+ await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+ const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+ const pages=[];
+ for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();const lines=[];let cur=null;
+  for(const it of tc.items){if(it.str===undefined)continue;const y=it.transform[5],h=Math.abs(it.transform[3])||it.height||10;
+   if(cur&&Math.abs(cur.y-y)>h*0.6){lines.push(cur);cur=null}
+   if(!cur)cur={y,h,s:'',x:it.transform[4]};
+   cur.s+=(cur.s&&!/\s$/.test(cur.s)&&it.str&&!/^\s/.test(it.str)&&cur.lastEnd!==undefined&&it.transform[4]-cur.lastEnd>h*0.15?' ':'')+it.str;cur.lastEnd=it.transform[4]+(it.width||0);
+   if(it.hasEOL){lines.push(cur);cur=null}}
+  if(cur)lines.push(cur);pages.push(lines.map(l=>({...l,s:l.s.replace(/\s+/g,' ').trim()})).filter(l=>l.s))}
+ const total=pages.reduce((a,p)=>a+p.reduce((b,l)=>b+l.s.length,0),0);
+ if(total<80*Math.min(pdf.numPages,3))throw new Error('Esse PDF parece ser uma imagem escaneada, sem texto. Não dá para extrair as letras dele.');
+ const freq={};pages.forEach(p=>{const seen=new Set();[p[0],p[1],p[p.length-1],p[p.length-2]].forEach(l=>{if(l){const k=l.s.replace(/\d+/g,'#');if(!seen.has(k)){seen.add(k);freq[k]=(freq[k]||0)+1}}})});
+ const junk=k=>pdf.numPages>4&&freq[k]>pdf.numPages*0.4;
+ const paras=[];let buf='';
+ const flush=()=>{if(buf.trim())paras.push(buf.trim());buf=''};
+ for(const lines of pages){const kept=lines.filter(l=>!/^\d{1,4}$/.test(l.s)&&!junk(l.s.replace(/\d+/g,'#')));
+  const gaps=[];for(let i=1;i<kept.length;i++){const g=kept[i-1].y-kept[i].y;if(g>0)gaps.push(g)}gaps.sort((a,b)=>a-b);const med=gaps[Math.floor(gaps.length/2)]||14;
+  const maxLen=Math.max(...kept.map(l=>l.s.length),1);
+  kept.forEach((l,i)=>{const prev=kept[i-1];
+   const big=prev&&(prev.y-l.y)>med*1.45;const endShort=prev&&/[.!?…:"”»)]$/.test(prev.s)&&prev.s.length<maxLen*0.82;
+   const dialog=/^[—–]/.test(l.s);const heading=isChapterLine(l.s)||isPovLine(l.s);
+   if(i===0&&buf&&/[.!?…"”»]$/.test(buf.trim())&&(dialog||/^\p{Lu}/u.test(l.s)))flush();
+   if(big||endShort||dialog||heading||(prev&&(isChapterLine(prev.s)||isPovLine(prev.s))))flush();
+   if(/[a-zà-ú]-$/.test(buf)&&/^[a-zà-ú]/.test(l.s))buf=buf.slice(0,-1)+l.s;else buf+=(buf?' ':'')+l.s});}
+ flush();
+ const res=parseText(paras.join('\n'));
+ const meta=await pdf.getMetadata().catch(()=>null);res.title=meta&&meta.info&&meta.info.Title||'';res.author=meta&&meta.info&&meta.info.Author||'';
+ return chunkLong(res)}
+function chunkLong(res){const out=[];for(const ch of res.chapters){if(ch.blocks.length<=260){out.push(ch);continue}for(let i=0;i<ch.blocks.length;i+=200)out.push({id:uid(),title:(ch.title?ch.title+' · ':'')+'Parte '+(i/200+1),blocks:ch.blocks.slice(i,i+200)})}res.chapters=out;return res}
+
+async function readEPUB(file){
+ await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+ const zip=await JSZip.loadAsync(file);const P=new DOMParser();
+ const cont=P.parseFromString(await zip.file('META-INF/container.xml').async('text'),'application/xml');
+ const opfPath=cont.querySelector('rootfile').getAttribute('full-path');const base=opfPath.includes('/')?opfPath.slice(0,opfPath.lastIndexOf('/')+1):'';
+ const opf=P.parseFromString(await zip.file(opfPath).async('text'),'application/xml');
+ const byTag=t=>opf.getElementsByTagNameNS('*',t)[0];
+ const man={};for(const it of opf.getElementsByTagNameNS('*','item'))man[it.getAttribute('id')]=it.getAttribute('href');
+ const res={chapters:[],characters:[],tags:[],title:byTag('title')?.textContent||'',author:byTag('creator')?.textContent||''};
+ let n=0;
+ for(const ir of opf.getElementsByTagNameNS('*','itemref')){const href=man[ir.getAttribute('idref')];if(!href)continue;
+  const path=decodeURIComponent(new URL(href,'http://x/'+base).pathname.slice(1));const f=zip.file(path);if(!f)continue;
+  const html=await f.async('text');let doc=P.parseFromString(html,'application/xhtml+xml');if(doc.getElementsByTagName('parsererror').length)doc=P.parseFromString(html,'text/html');
+  const body=doc.body||doc.getElementsByTagName('body')[0];if(!body)continue;
+  let blocks=blocksFromHTML(body);const txt=blocks.reduce((a,b)=>a+(b.x||'').length,0);if(txt<40)continue;n++;
+  let title='';const hi=blocks.findIndex(b=>b.t==='h');if(hi>-1&&hi<3){title=plain(blocks[hi].x);blocks.splice(hi,1)}
+  blocks=blocks.map(b=>b.t==='h'?{t:'pov',x:b.x}:b);
+  res.chapters.push({id:uid(),title:title||('Seção '+n),blocks})}
+ return chunkLong(res)}
+
+async function readDOCX(file){
+ await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
+ const r=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});
+ const doc=new DOMParser().parseFromString(r.value,'text/html');
+ const lines=blocksFromHTML(doc.body).map(b=>b.t==='h'?(isChapterLine(b.x)?b.x:(b.lvl===1?'# ':'## ')+plain(b.x)):b.t==='brk'?'***':b.t==='q'?'> '+b.x:b.x);
+ return parseText(lines.join('\n'))}
+
+/* ================= modelo de livro ================= */
+function newBook(o){return Object.assign({id:uid(),title:'Sem título',author:'',kind:'fanfic',source:'colado',synopsis:'',tags:[],characters:[],chapters:[],highlights:[],bookmarks:[],progress:{ch:0,b:0,pct:0},created:Date.now(),updated:Date.now(),opened:0},o)}
+function newBookFrom(res,o){const b=newBook(o);addParsed(b,res);return b}
+function findChar(book,name){if(!name)return null;const n=plain(name).toLowerCase().trim();if(!n)return null;
+ return book.characters.find(c=>c.name.toLowerCase()===n)||book.characters.find(c=>{const cn=c.name.toLowerCase();const first=cn.split(/\s+/);return first.includes(n)||n.split(/\s+/).includes(first[0])||(c.alias||[]).some(a=>a.toLowerCase()===n)})}
+function addChar(book,c){const ex=findChar(book,c.name);if(ex){if(c.desc&&!ex.desc)ex.desc=c.desc;if(c.role&&!ex.role)ex.role=c.role;if(c.name.length>ex.name.length&&c.name.toLowerCase().includes(ex.name.toLowerCase()))ex.name=c.name;return ex}
+ const n={id:uid(),name:c.name,role:c.role||'',desc:c.desc||'',color:c.color||CHAR_COLORS[book.characters.length%CHAR_COLORS.length],avatar:c.avatar||''};book.characters.push(n);return n}
+function addParsed(book,res){
+ for(const ch of res.chapters){if(!ch.blocks.length&&!ch.title)continue;if(!ch.title)ch.title='Capítulo '+(book.chapters.length+1);book.chapters.push(ch);
+  for(const b of ch.blocks)if(b.t==='pov')addChar(book,{name:titleCase(b.x)})}
+ for(const c of res.characters)addChar(book,c);
+ for(const t of res.tags)if(!book.tags.some(x=>x.toLowerCase()===t.toLowerCase()))book.tags.push(t);
+ return res.chapters.length}
+
+/* ================= estado ================= */
+let BOOKS=[];let SET={theme:'auto',font:'Literata',size:19,lh:1.6,margin:24,align:'justify',mode:'page'};
+let filterTag='';let cur={book:null};
+const bookById=id=>BOOKS.find(b=>b.id===id);
+function applyAppTheme(){const r=document.documentElement;if(SET.theme==='auto')r.removeAttribute('data-app-theme');else r.setAttribute('data-app-theme',SET.theme)}
+function saveSettings(){DB.set('settings',SET)}
+
+/* ================= tela: biblioteca ================= */
+function bookPct(b){return Math.round((b.progress&&b.progress.pct||0)*100)}
+function coverHTML(b,cls=''){return `<div class="cover ${cls}" style="background:${coverBg(b)}"><span class="kind">${b.kind==='fanfic'?'Fanfic':esc(b.source||'Livro')}</span><div class="ct">${esc(b.title)}</div>${b.author?`<div class="ca">${esc(b.author)}</div>`:''}</div>`}
+function renderLibrary(){
+ if(!$('#reader').hidden)closeReader(true);
+ const app=$('#app');const tags=[...new Set(BOOKS.flatMap(b=>b.tags))].sort((a,b)=>a.localeCompare(b));
+ const list=BOOKS.filter(b=>!filterTag||b.tags.includes(filterTag)).sort((a,b)=>(b.opened||b.updated)-(a.opened||a.updated));
+ const last=[...BOOKS].filter(b=>b.opened).sort((a,b)=>b.opened-a.opened)[0];
+ app.innerHTML=`<div class="view wrap">
+ <header class="lib-head"><div><h1 class="brand"><span class="ribbon" aria-hidden="true"></span>Marca-página</h1><p class="sub">Suas fanfics e livros, do seu jeito.</p></div>
+ <button class="icon-btn" id="b-more" aria-label="Configurações e backup">${IC.gear}</button></header>
+ ${last?`<button class="continue" id="b-cont"><div class="mini-cover" style="background:${coverBg(last)}"></div><div style="flex:1;min-width:0"><div class="k">Continuar lendo</div><div class="t">${esc(last.title)}</div><small style="color:var(--ink-soft)">${esc(last.chapters[last.progress.ch]?.title||'')} · ${bookPct(last)}%</small><div class="bar"><i style="width:${bookPct(last)}%"></i></div></div></button>`:''}
+ <div class="row lib-actions"><button class="btn primary" id="b-new">${IC.plus} Nova fanfic</button><button class="btn" id="b-paste">${IC.paste} Colar texto</button><button class="btn" id="b-imp">${IC.up} Importar arquivo</button>
+ <input type="file" id="f-imp" accept=".pdf,.epub,.txt,.md,.docx,application/pdf,application/epub+zip,text/plain" hidden></div>
+ ${tags.length?`<div class="chips"><button class="chip ${filterTag?'':'on'}" data-tag="">Todas</button>${tags.map(t=>`<button class="chip ${filterTag===t?'on':''}" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</div>`:''}
+ ${list.length?`<div class="shelf">${list.map(b=>`<button class="book" data-id="${b.id}">${coverHTML(b)}<div class="meta"><span>${b.chapters.length} cap.</span><span>${bookPct(b)}%</span></div></button>`).join('')}</div>`
+  :`<div class="empty">Sua estante está vazia. Crie uma fanfic, cole um capítulo do Claude ou importe um PDF/EPUB.</div>`}
+ </div>`;
+ $('#b-new').onclick=()=>sheetNewFanfic();$('#b-paste').onclick=()=>sheetPaste(null);
+ $('#b-imp').onclick=()=>$('#f-imp').click();$('#f-imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;toast('Abrindo '+f.name+'…',1500);
+  try{const b=await importFile(f);if(!b.chapters.length)throw new Error('Não encontrei texto nesse arquivo.');BOOKS.push(b);await saveBook(b);toast('Importado: '+b.chapters.length+' capítulo(s)');openBook(b.id)}catch(err){console.error(err);sheetMsg('Não deu para abrir',err.message||String(err))}};
+ $('#b-more').onclick=()=>sheetAppSettings();
+ if(last)$('#b-cont').onclick=()=>openReader(last.id);
+ $$('.chip[data-tag]').forEach(c=>c.onclick=()=>{filterTag=c.dataset.tag;renderLibrary()});
+ $$('.book').forEach(c=>c.onclick=()=>openBook(c.dataset.id));
+}
+
+/* ================= tela: livro ================= */
+function openBook(id){cur.book=bookById(id);if(!cur.book)return go('');if(location.hash!=='#livro')location.hash='livro';else renderBook()}
+function avatarHTML(c,cls=''){if(!c)return `<span class="av ${cls}" style="background:var(--accent-2)">?</span>`;return c.avatar?`<span class="av ${cls}" style="background-image:url('${c.avatar}')"></span>`:`<span class="av ${cls}" style="background:${c.color}">${esc(initials(c.name))}</span>`}
+function renderBook(){
+ const b=cur.book;if(!b)return go('');if(!$('#reader').hidden)closeReader(true);
+ const hlCount=b.highlights.length;
+ $('#app').innerHTML=`<div class="view wrap">
+ <div class="topbar"><button class="icon-btn" id="bk" aria-label="Voltar para a estante">${IC.back}</button><h2>${esc(b.title)}</h2><button class="icon-btn" id="bedit" aria-label="Editar livro">${IC.pen}</button></div>
+ <div class="hero">${coverHTML(b)}<div><h1>${esc(b.title)}</h1>${b.author?`<div class="sub">${esc(b.author)}</div>`:''}<div class="sub">${b.chapters.length} capítulo(s) · ${bookPct(b)}% lido</div><div class="bar" style="max-width:220px"><i style="width:${bookPct(b)}%"></i></div>
+ <div class="row" style="margin-top:12px">${b.chapters.length?`<button class="btn primary" id="bread">${b.progress.pct>0?'Continuar':'Começar a ler'}</button>`:''}</div></div></div>
+ ${b.kind==='fanfic'?`<div class="row"><button class="btn" id="bpaste">${IC.paste} Colar novo capítulo</button><button class="btn soft" id="bask">${IC.spark} Pedir capítulo ao Claude</button></div>`:''}
+ <div class="section"><h3>Sinopse</h3><textarea class="synopsis" id="syn" placeholder="Do que se trata essa história…">${esc(b.synopsis)}</textarea></div>
+ <div class="section"><h3>Tags</h3><div class="row" id="tagrow">${b.tags.map((t,i)=>`<span class="chip">#${esc(t)}<button class="x" data-i="${i}" aria-label="Remover tag ${esc(t)}">✕</button></span>`).join('')}
+  <input id="tagin" type="text" placeholder="+ adicionar tag" style="border:1px dashed var(--line);background:transparent;border-radius:999px;padding:5px 12px;font-size:13px;width:150px"></div></div>
+ <div class="section"><h3>Capítulos</h3>${b.chapters.length?`<div class="chlist">${b.chapters.map((c,i)=>`<div class="chrow"><span class="n">${i+1}</span><button class="tt" data-ch="${i}"><b>${esc(plain(c.title))}${c.sub?' · '+esc(c.sub):''}</b><small>${i===b.progress.ch?'Lendo agora · ':''}${Math.max(1,Math.round(c.blocks.reduce((a,x)=>a+(x.x||'').length,0)/1300))} min</small></button><button class="icon-btn" data-chm="${i}" aria-label="Opções do capítulo">⋯</button></div>`).join('')}</div>`:`<div class="empty">Nenhum capítulo ainda. Peça ao Claude e cole aqui.</div>`}</div>
+ <div class="section"><h3>Personagens <button class="btn sm" id="addc">${IC.plus} Adicionar</button></h3>${b.characters.length?`<div class="chars">${b.characters.map(c=>`<button class="char" data-c="${c.id}"><div class="row" style="flex-wrap:nowrap">${avatarHTML(c)}<div style="min-width:0"><div class="nm">${esc(c.name)}</div>${c.role?`<div class="rl">${esc(c.role)}</div>`:''}</div></div>${c.desc?`<div class="ds">${esc(c.desc)}</div>`:''}</button>`).join('')}</div>`:`<p class="hint">As fichas aparecem sozinhas quando o Claude manda o bloco [personagens], ou você cria aqui.</p>`}</div>
+ <div class="section"><h3>Grifos e notas · ${hlCount}</h3>${hlCount?notesHTML(b):`<p class="hint">Selecione um trecho durante a leitura para grifar, colorir ou comentar.</p>`}</div>
+ </div>`;
+ $('#bk').onclick=()=>go('');
+ $('#bedit').onclick=()=>sheetEditBook(b);
+ if($('#bread'))$('#bread').onclick=()=>openReader(b.id);
+ if($('#bpaste'))$('#bpaste').onclick=()=>sheetPaste(b);
+ if($('#bask'))$('#bask').onclick=()=>sheetAsk(b);
+ $('#syn').oninput=e=>{b.synopsis=e.target.value;saveBook(b,600)};
+ $('#tagin').onkeydown=e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();const v=e.target.value.replace(/^#/,'').trim();if(v&&!b.tags.includes(v)){b.tags.push(v);saveBook(b);renderBook();setTimeout(()=>$('#tagin')?.focus(),0)}}};
+ $('#tagin').onblur=e=>{const v=e.target.value.replace(/^#/,'').trim();if(v&&!b.tags.includes(v)){b.tags.push(v);saveBook(b);renderBook()}};
+ $$('#tagrow .x').forEach(x=>x.onclick=()=>{b.tags.splice(+x.dataset.i,1);saveBook(b);renderBook()});
+ $$('[data-ch]').forEach(x=>x.onclick=()=>openReader(b.id,+x.dataset.ch));
+ $$('[data-chm]').forEach(x=>x.onclick=()=>sheetChapter(b,+x.dataset.chm));
+ $('#addc').onclick=()=>sheetChar(b,null);
+ $$('[data-c]').forEach(x=>x.onclick=()=>sheetChar(b,b.characters.find(c=>c.id===x.dataset.c)));
+ $$('.note[data-h]').forEach(x=>x.onclick=()=>{const h=b.highlights.find(h=>h.id===x.dataset.h);if(h)openReader(b.id,chIndex(b,h.ch),h.b)});
+}
+const chIndex=(b,chId)=>Math.max(0,b.chapters.findIndex(c=>c.id===chId));
+const HLVAR={amarelo:'#ffd45e',rosa:'#ff9cc6',lilas:'#b9a3ff',menta:'#7fdcb3',azul:'#8cc4ff'};
+const TCVAR={rosa:'var(--tc-rosa)',roxo:'var(--tc-roxo)',verde:'var(--tc-verde)',azul:'var(--tc-azul)',laranja:'var(--tc-laranja)'};
+function notesHTML(b,filter){const groups={};const seen=new Set();
+ for(const h of b.highlights){const k=h.g||h.id;if(seen.has(k))continue;seen.add(k);if(filter&&h.color!==filter&&!(filter==='nota'&&h.note))continue;(groups[h.ch]=groups[h.ch]||[]).push(h)}
+ const order=b.chapters.map(c=>c.id).filter(id=>groups[id]);
+ if(!order.length)return `<p class="hint">Nada por aqui.</p>`;
+ return `<div class="notes-list">${order.map(id=>{const ch=b.chapters.find(c=>c.id===id);return `<div class="hint" style="font-weight:800;margin-top:6px">${esc(plain(ch.title))}</div>`+groups[id].sort((x,y)=>x.b-y.b||x.s-y.s).map(h=>{const full=b.highlights.filter(x=>(x.g||x.id)===(h.g||h.id)).map(x=>x.text).join(' ');
+  return `<button class="note" data-h="${h.id}" style="--hlc:${h.color?HLVAR[h.color]:TCVAR[h.tc]||'var(--accent)'}"><q>${esc(full.length>260?full.slice(0,260)+'…':full)}</q>${h.note?`<div class="nt">${esc(h.note)}</div>`:''}<small>${fmtDate(h.created)}</small></button>`}).join('')}).join('')}</div>`}
+
+/* ================= sheets ================= */
+function sheet(html,{onClose}={}){const o=document.createElement('div');o.className='overlay';o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+ const close=()=>{o.remove();onClose&&onClose()};o.addEventListener('click',e=>{if(e.target===o)close()});o.close=close;document.body.appendChild(o);
+ $$('[data-close]',o).forEach(b=>b.onclick=close);return o}
+function sheetMsg(t,m){sheet(`<h2>${esc(t)}</h2><p>${esc(m)}</p><div class="foot"><button class="btn primary" data-close>Ok</button></div>`)}
+function sheetConfirm(t,m,label,fn){const o=sheet(`<h2>${esc(t)}</h2><p>${esc(m)}</p><div class="foot"><button class="btn" data-close>Cancelar</button><button class="btn danger" id="ok">${esc(label)}</button></div>`);$('#ok',o).onclick=()=>{o.close();fn()}}
+
+function sheetNewFanfic(){const o=sheet(`<h2>Nova fanfic</h2>
+ <label for="nf-t">Título</label><input type="text" id="nf-t" placeholder="Ex.: John Logan &amp; Larissa">
+ <label for="nf-a">Fandom ou autora (opcional)</label><input type="text" id="nf-a" placeholder="Ex.: Off-Campus">
+ <label for="nf-s">Ideia / sinopse (opcional)</label><textarea id="nf-s" placeholder="Uma caloura de psicologia, um jogador de hóquei que bateu na porta errada…"></textarea>
+ <div class="foot"><button class="btn" data-close>Cancelar</button><button class="btn primary" id="nf-ok">Criar</button></div>`);
+ $('#nf-t',o).focus();
+ $('#nf-ok',o).onclick=async()=>{const b=newBook({title:$('#nf-t',o).value.trim()||'Minha fanfic',author:$('#nf-a',o).value.trim(),synopsis:$('#nf-s',o).value.trim()});BOOKS.push(b);await saveBook(b);o.close();openBook(b.id)}}
+
+function sheetPaste(book){const o=sheet(`<h2>${book?'Novo capítulo':'Colar texto'}</h2>
+ ${book?'':`<label for="ps-t">Título da história</label><input type="text" id="ps-t" placeholder="Se deixar vazio, eu tento descobrir pelo texto">`}
+ <label for="ps-x">Cole aqui o que o Claude escreveu</label><textarea class="big" id="ps-x" placeholder="# Capítulo 2: …&#10;## LARISSA&#10;…"></textarea>
+ <p class="hint" id="ps-info">Dica: conversas no formato [whatsapp] viram print de celular. Mensagens em prosa (“Tenho uma mensagem de Fulano: …”) também.</p>
+ <div class="foot"><button class="btn" data-close>Cancelar</button><button class="btn primary" id="ps-ok">Salvar e ler</button></div>`);
+ const ta=$('#ps-x',o);ta.focus();
+ ta.oninput=()=>{const r=parseText(ta.value);const chats=r.chapters.reduce((a,c)=>a+c.blocks.filter(b=>/chat|insta|tweet/.test(b.t)).length,0);
+  $('#ps-info',o).textContent=ta.value.trim()?`Encontrei ${r.chapters.length} capítulo(s)${r.chapters[0]?.title?' (“'+plain(r.chapters[0].title)+'”)':''}, ${chats} conversa(s)/post(s)${r.characters.length?', '+r.characters.length+' personagem(ns)':''}${r.tags.length?', '+r.tags.length+' tag(s)':''}.`:''};
+ $('#ps-ok',o).onclick=async()=>{const txt=ta.value;if(!txt.trim())return toast('Cole o texto primeiro');const r=parseText(txt);
+  let b=book;if(!b){b=newBook({title:($('#ps-t',o).value.trim())||r.bookTitle||plain(r.chapters[0]?.title)||'Texto colado'});BOOKS.push(b)}
+  const start=b.chapters.length;r.chapters.forEach((c,i)=>{if(!c.title)c.title='Capítulo '+(start+i+1)});addParsed(b,r);await saveBook(b);o.close();openReader(b.id,start)}}
+
+function sheetChapter(b,i){const c=b.chapters[i];const o=sheet(`<h2>Capítulo ${i+1}</h2>
+ <label for="cm-t">Título</label><input type="text" id="cm-t" value="${esc(plain(c.title))}">
+ <div class="foot" style="justify-content:space-between"><div class="row"><button class="btn sm" id="cm-up" ${i===0?'disabled':''}>Mover para cima</button><button class="btn sm" id="cm-dn" ${i===b.chapters.length-1?'disabled':''}>Mover para baixo</button></div>
+ <div class="row"><button class="btn danger" id="cm-del">Excluir</button><button class="btn primary" id="cm-ok">Salvar</button></div></div>`);
+ const mv=d=>{const [x]=b.chapters.splice(i,1);b.chapters.splice(i+d,0,x);saveBook(b);o.close();renderBook()};
+ $('#cm-up',o).onclick=()=>mv(-1);$('#cm-dn',o).onclick=()=>mv(1);
+ $('#cm-ok',o).onclick=()=>{c.title=$('#cm-t',o).value.trim()||c.title;saveBook(b);o.close();renderBook()};
+ $('#cm-del',o).onclick=()=>{o.close();sheetConfirm('Excluir capítulo?','“'+plain(c.title)+'” e os grifos dele serão apagados deste aparelho.','Excluir',()=>{b.chapters.splice(i,1);b.highlights=b.highlights.filter(h=>h.ch!==c.id);b.bookmarks=b.bookmarks.filter(h=>h.ch!==c.id);b.progress={ch:0,b:0,pct:0};saveBook(b);renderBook()})}}
+
+function sheetEditBook(b){const o=sheet(`<h2>Editar</h2>
+ <label for="eb-t">Título</label><input type="text" id="eb-t" value="${esc(b.title)}">
+ <label for="eb-a">Autora / fandom</label><input type="text" id="eb-a" value="${esc(b.author)}">
+ <label>Tipo</label><div class="seg" id="eb-k"><button data-k="fanfic" class="${b.kind==='fanfic'?'on':''}">Fanfic</button><button data-k="livro" class="${b.kind!=='fanfic'?'on':''}">Livro</button></div>
+ <div class="foot" style="justify-content:space-between"><button class="btn danger" id="eb-del">Excluir livro</button><div class="row"><button class="btn" data-close>Cancelar</button><button class="btn primary" id="eb-ok">Salvar</button></div></div>`);
+ let kind=b.kind;$$('#eb-k button',o).forEach(x=>x.onclick=()=>{kind=x.dataset.k;$$('#eb-k button',o).forEach(y=>y.classList.toggle('on',y===x))});
+ $('#eb-ok',o).onclick=()=>{b.title=$('#eb-t',o).value.trim()||b.title;b.author=$('#eb-a',o).value.trim();b.kind=kind;if(kind==='livro'&&b.source==='colado')b.source='Livro';saveBook(b);o.close();renderBook()};
+ $('#eb-del',o).onclick=()=>{o.close();sheetConfirm('Excluir “'+b.title+'”?','A história, os grifos e as notas serão apagados deste aparelho. Isso não pode ser desfeito.','Excluir para sempre',async()=>{BOOKS=BOOKS.filter(x=>x!==b);await DB.del(b.id);go('')})}}
+
+function resizeImage(file,max=320){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',.85))};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+function sheetChar(b,c){const isNew=!c;c=c||{name:'',role:'',desc:'',color:CHAR_COLORS[b.characters.length%CHAR_COLORS.length],avatar:''};let color=c.color,avatar=c.avatar;
+ const o=sheet(`<h2>${isNew?'Novo personagem':esc(c.name)}</h2>
+ <div class="row"><span id="ch-av">${avatarHTML({...c,color,avatar})}</span><button class="btn sm" id="ch-pic">Escolher foto</button>${avatar?'<button class="btn sm" id="ch-nopic">Tirar foto</button>':''}<input type="file" id="ch-f" accept="image/*" hidden></div>
+ <label for="ch-n">Nome</label><input type="text" id="ch-n" value="${esc(c.name)}">
+ <label for="ch-r">Papel na história</label><input type="text" id="ch-r" value="${esc(c.role)}" placeholder="Ex.: protagonista, melhor amiga, rival">
+ <label for="ch-d">Descrição, aparência, personalidade, relações</label><textarea id="ch-d">${esc(c.desc)}</textarea>
+ <label>Cor (usada nas conversas)</label><div class="swatches">${CHAR_COLORS.map(x=>`<button style="background:${x}" data-col="${x}" class="${x===color?'on':''}" aria-label="Cor ${x}"></button>`).join('')}</div>
+ <div class="foot" style="justify-content:space-between">${isNew?'<span></span>':'<button class="btn danger" id="ch-del">Excluir</button>'}<div class="row"><button class="btn" data-close>Cancelar</button><button class="btn primary" id="ch-ok">Salvar</button></div></div>`);
+ const refresh=()=>{$('#ch-av',o).innerHTML=avatarHTML({name:$('#ch-n',o).value||'?',color,avatar})};
+ $$('[data-col]',o).forEach(x=>x.onclick=()=>{color=x.dataset.col;$$('[data-col]',o).forEach(y=>y.classList.toggle('on',y===x));refresh()});
+ $('#ch-pic',o).onclick=()=>$('#ch-f',o).click();$('#ch-f',o).onchange=async e=>{const f=e.target.files[0];if(f){avatar=await resizeImage(f);refresh()}};
+ if($('#ch-nopic',o))$('#ch-nopic',o).onclick=()=>{avatar='';refresh()};
+ $('#ch-n',o).oninput=refresh;
+ $('#ch-ok',o).onclick=()=>{const name=$('#ch-n',o).value.trim();if(!name)return toast('Dê um nome');Object.assign(c,{name,role:$('#ch-r',o).value.trim(),desc:$('#ch-d',o).value.trim(),color,avatar});if(isNew){c.id=uid();b.characters.push(c)}saveBook(b);o.close();renderBook()};
+ if($('#ch-del',o))$('#ch-del',o).onclick=()=>{b.characters=b.characters.filter(x=>x!==c);saveBook(b);o.close();renderBook()}}
+
+const FORMAT_GUIDE=`FORMATO (o app Marca-página lê exatamente assim; não use outros formatos):
+- Comece com: # Capítulo N: Título do capítulo
+- Troca de ponto de vista: uma linha sozinha com o nome em maiúsculas, ex.: ## LARISSA
+- Troca de cena: uma linha só com ***
+- Um parágrafo por linha. Diálogos com travessão (—). Itálico com *texto*, negrito com **texto**.
+- Quando os personagens trocarem mensagens no celular, NÃO narre a conversa em prosa. Use um bloco:
+[whatsapp: Nome do contato ou do grupo | eu: nome de quem está segurando o celular]
+-- Hoje --
+Nome (21:04): mensagem
+Outro Nome (21:05): resposta
+[/whatsapp]
+  (para SMS/iMessage use [sms: ...] com o mesmo formato)
+- Post de Instagram:
+[instagram: nomedeusuario]
+foto: descrição do que aparece na foto
+legenda: texto da legenda
+curtidas: 1.234
+comentário Nome: texto do comentário
+[/instagram]
+- Tweet / post no X:
+[tweet: Nome | @usuario]
+texto do post
+curtidas: 532 | reposts: 48
+resposta Nome: texto
+[/tweet]
+- No fim do capítulo, liste os personagens que apareceram pela primeira vez (um por linha):
+[personagens]
+Nome completo | papel na história | aparência e personalidade em 1-2 frases
+[/personagens]
+- E por último, se fizer sentido: [tags: tag1, tag2, tag3]
+Responda só com o capítulo, sem comentários antes ou depois.`;
+function buildPrompt(b,req,withFmt){const n=b.chapters.length+1;
+ const chars=b.characters.length?'\nPersonagens já apresentados: '+b.characters.map(c=>c.name+(c.role?' ('+c.role+')':'')).join('; ')+'.':'';
+ const prev=b.chapters.length?'\nO capítulo anterior foi “'+plain(b.chapters[b.chapters.length-1].title)+'”. Continue a partir dele.':'';
+ return `Escreva o capítulo ${n} da minha fanfic “${b.title}”${b.author?' ('+b.author+')':''}.${b.synopsis?'\nPremissa: '+b.synopsis:''}${b.tags.length?'\nTags: '+b.tags.join(', ')+'.':''}${chars}${prev}
+
+O que eu quero neste capítulo:
+${req||'(continue a história naturalmente)'}
+${withFmt?'\n'+FORMAT_GUIDE:''}`}
+function sheetAsk(b){const o=sheet(`<h2>Pedir capítulo ${b.chapters.length+1} ao Claude</h2>
+ <label for="ak-r">O que deve acontecer neste capítulo?</label><textarea id="ak-r" placeholder="Ex.: Logan volta na Fairview para assistir o terceiro filme. Eles trocam mensagens no WhatsApp antes. POV alternado."></textarea>
+ <label><input type="checkbox" id="ak-f" checked> Incluir as instruções de formato</label>
+ <p class="hint">Se você já está numa conversa com o Claude sobre essa fanfic, pode deixar marcado mesmo assim: garante que conversas virem print.</p>
+ <label>Prompt pronto</label><div class="prompt-box" id="ak-p"></div>
+ <div class="foot"><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a><button class="btn primary" id="ak-c">${IC.copy} Copiar prompt</button></div>
+ <p class="hint">Depois que o Claude responder, copie a resposta e use <b>Colar novo capítulo</b>.</p>`);
+ const upd=()=>{$('#ak-p',o).textContent=buildPrompt(b,$('#ak-r',o).value.trim(),$('#ak-f',o).checked)};upd();
+ $('#ak-r',o).oninput=upd;$('#ak-f',o).onchange=upd;$('#ak-c',o).onclick=()=>copyText($('#ak-p',o).textContent,$('#ak-p',o))}
+
+function sheetAppSettings(){const o=sheet(`<h2>Ajustes</h2>
+ <label>Tema do app</label>${themeButtons()}
+ <label>Seus dados</label><p class="hint">Tudo fica salvo só neste aparelho. Para levar para o computador (ou ter uma cópia de segurança), baixe o backup e importe do outro lado.</p>
+ <div class="row"><button class="btn" id="bk-exp">Baixar backup</button><button class="btn" id="bk-imp">Importar backup</button><input type="file" id="bk-f" accept=".json,application/json" hidden></div>
+ <label>Formato para o Claude</label><p class="hint">Cole isto no começo da sua conversa com o Claude para ele escrever no formato do app.</p>
+ <div class="prompt-box" id="fmt">${esc(FORMAT_GUIDE)}</div><div class="row" style="margin-top:8px"><button class="btn sm" id="fmt-c">${IC.copy} Copiar formato</button></div>
+ <label>Instalar no celular</label><p class="hint"><b>Android (Chrome):</b> menu ⋮ → “Instalar app” ou “Adicionar à tela inicial”.<br><b>iPhone (Safari):</b> botão Compartilhar → “Adicionar à Tela de Início”.</p>
+ <div class="foot"><button class="btn primary" data-close>Pronto</button></div>`);
+ bindThemeButtons(o,()=>{});
+ $('#fmt-c',o).onclick=()=>copyText(FORMAT_GUIDE,$('#fmt',o));
+ $('#bk-exp',o).onclick=()=>{const data=JSON.stringify({app:'marca-pagina',v:1,at:Date.now(),settings:SET,books:BOOKS});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='marca-pagina-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Backup gerado')};
+ $('#bk-imp',o).onclick=()=>$('#bk-f',o).click();
+ $('#bk-f',o).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='marca-pagina'||!Array.isArray(d.books))throw 0;let n=0;for(const b of d.books){const i=BOOKS.findIndex(x=>x.id===b.id);if(i>-1)BOOKS[i]=b;else BOOKS.push(b);await DB.put(b);n++}o.close();toast(n+' livro(s) importado(s)');renderLibrary()}catch(err){toast('Esse arquivo não é um backup do Marca-página')}}}
+
+const THEMES=[['auto','Automático'],['rosa','Rosa & lavanda'],['pessego','Pêssego'],['menta','Menta'],['sepia','Sépia'],['noite','Noite']];
+const THEME_SW={auto:'linear-gradient(135deg,#fdf8fa 50%,#19141b 50%)',rosa:'#fdf8fa',pessego:'#fff8f2',menta:'#f5fbf8',sepia:'#f5ecdc',noite:'#19141b'};
+function themeButtons(){return `<div class="themes">${THEMES.map(([k,l])=>`<button data-th="${k}" class="${SET.theme===k?'on':''}" style="background:${THEME_SW[k]};color:${k==='noite'?'#e8dbe7':'#3b2a3c'}">${l}</button>`).join('')}</div>`}
+function bindThemeButtons(o,after){$$('[data-th]',o).forEach(x=>x.onclick=()=>{SET.theme=x.dataset.th;applyAppTheme();saveSettings();$$('[data-th]',o).forEach(y=>y.classList.toggle('on',y===x));after()})}
+
+/* ================= leitor ================= */
+const R={book:null,ch:0,page:0,pages:1,pageW:0,marg:24,selSegs:null,uiTimer:null};
+function openReader(id,ch,block){const b=bookById(id);if(!b||!b.chapters.length)return;R.book=b;cur.book=b;b.opened=Date.now();
+ if(ch===undefined){ch=Math.min(b.progress.ch||0,b.chapters.length-1);block=b.progress.b||0}
+ R.ch=ch;R.startBlock=block||0;saveBook(b,300);
+ if(location.hash!=='#ler')location.hash='ler';else buildReader()}
+function buildReader(){const b=R.book;if(!b)return go('');
+ const el=$('#reader');el.hidden=false;document.body.style.overflow='hidden';
+ el.className='ui-hidden';
+ el.innerHTML=`<div class="r-top"><span id="r-ttl"></span><span id="r-clock"></span></div>
+ <div id="vp"><div id="content"></div></div>
+ <div class="r-bot"><span id="r-pos"></span><span id="r-pct"></span></div>
+ <div class="dogear" id="r-ear" hidden></div>
+ <div class="chrome top"><button class="icon-btn" id="r-back" aria-label="Voltar">${IC.back}</button><div class="ttl">${esc(b.title)}</div>
+  <button class="icon-btn" id="r-toc" aria-label="Capítulos">${IC.list}</button><button class="icon-btn" id="r-notes" aria-label="Grifos e notas">${IC.note}</button><button class="icon-btn" id="r-bm" aria-label="Marcar página">${IC.bm}</button><button class="icon-btn" id="r-aa" aria-label="Letra e aparência">${IC.aa}</button><button class="icon-btn" id="r-fs" aria-label="Tela cheia">${IC.full}</button></div>
+ <div class="chrome bot"><div class="row"><button class="icon-btn" id="r-prevch" aria-label="Capítulo anterior">${IC.back}</button><input type="range" id="r-slider" min="0" max="0" value="0" aria-label="Página"><span class="pg" id="r-pg"></span><button class="icon-btn" id="r-nextch" aria-label="Próximo capítulo" style="transform:scaleX(-1)">${IC.back}</button></div></div>
+ <div id="selbar" hidden></div>`;
+ applyReaderStyle();renderChapter(R.ch,R.startBlock);
+ $('#r-back').onclick=()=>history.length>1&&location.hash==='#ler'?history.back():go('livro');
+ $('#r-toc').onclick=sheetTOC;$('#r-notes').onclick=sheetNotes;$('#r-aa').onclick=sheetLook;$('#r-bm').onclick=toggleBookmark;
+ $('#r-fs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement).catch(()=>toast('Tela cheia não disponível aqui. Instale o app na tela inicial.'))}catch(e){toast('Tela cheia não disponível aqui. Instale o app na tela inicial.')}};
+ $('#r-prevch').onclick=()=>{if(R.ch>0)renderChapter(R.ch-1,0)};$('#r-nextch').onclick=()=>{if(R.ch<b.chapters.length-1)renderChapter(R.ch+1,0)};
+ $('#r-slider').oninput=e=>{if(SET.mode==='page')goPage(+e.target.value);else{const vp=$('#vp');vp.scrollTop=(+e.target.value/1000)*(vp.scrollHeight-vp.clientHeight)}};
+ bindReaderInput();clock();
+}
+function clock(){const c=$('#r-clock');if(!c)return;c.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});clearTimeout(R.clockT);R.clockT=setTimeout(clock,30000)}
+function closeReader(silent){const el=$('#reader');el.hidden=true;el.innerHTML='';document.body.style.overflow='';clearTimeout(R.clockT);if(R.book)saveBook(R.book);if(!silent)renderBook()}
+const FONTS={Literata:'"Literata",Georgia,serif',Lora:'"Lora",Georgia,serif',Nunito:'"Nunito",system-ui,sans-serif',Atkinson:'"Atkinson Hyperlegible",system-ui,sans-serif',Georgia:'Georgia,"Times New Roman",serif',Sistema:'system-ui,-apple-system,"Segoe UI",sans-serif'};
+function applyReaderStyle(){const c=$('#content');if(!c)return;const vp=$('#vp');
+ const m=Math.max(12,Math.min(SET.margin,Math.round(innerWidth*0.12)));R.marg=m;
+ c.style.setProperty('--rf',FONTS[SET.font]||FONTS.Literata);c.style.setProperty('--fs',SET.size+'px');c.style.setProperty('--lh',SET.lh);c.style.setProperty('--ta',SET.align);c.style.setProperty('--m',m+'px');
+ if(SET.mode==='page'){vp.classList.remove('scroll');c.classList.add('paged');c.classList.remove('flow');
+  const W=vp.clientWidth;R.pageW=W;const colw=W-2*m;c.style.setProperty('--colw',colw+'px');
+  // em telas largas, mantém linha confortável (~70 caracteres)
+  const maxCol=Math.round(SET.size*36);if(colw>maxCol*1.15){const mm=Math.round((W-maxCol)/2);c.style.setProperty('--m',mm+'px');c.style.setProperty('--colw',(W-2*mm)+'px');R.marg=mm}
+ }else{vp.classList.add('scroll');c.classList.remove('paged');c.classList.add('flow');c.style.transform=''}}
+function blockHTML(b,i,book){const d=`data-b="${i}"`;
+ switch(b.t){
+  case 'p':return `<p class="tx" ${d}>${md(b.x)}</p>`;
+  case 'q':return `<blockquote class="tx" ${d}>${md(b.x)}</blockquote>`;
+  case 'pov':return `<div class="pov tx" ${d}>${esc(b.x)}</div>`;
+  case 'h':return `<div class="pov tx" ${d}>${md(b.x)}</div>`;
+  case 'brk':return `<div class="brk" ${d}>· ❀ ·</div>`;
+  case 'chat':return chatHTML(b,i,book);
+  case 'insta':return instaHTML(b,i,book);
+  case 'tweet':return tweetHTML(b,i,book);
+ }return ''}
+function personFor(book,name){return findChar(book,name)||{name:name||'?',color:CHAR_COLORS[hash(name||'')%CHAR_COLORS.length],avatar:''}}
+function chatHTML(b,i,book){const me=(b.me||'').toLowerCase();const isMe=f=>f&&me&&(f.toLowerCase()===me||(findChar(book,f)&&findChar(book,f)===findChar(book,b.me))||/^eu$/i.test(f));
+ const people=[...new Set(b.msgs.filter(m=>m.from&&!isMe(m.from)).map(m=>m.from))];const group=people.length>1;
+ const headP=group?{name:b.title||people.join(', '),color:'#9aa8a0',avatar:''}:personFor(book,people[0]||b.title);
+ let prev='';let lastTime='';
+ const rows=b.msgs.map((m,k)=>{if(m.sys){prev='';return `<div class="sys">${esc(m.sys)}</div>`}
+  const mine=isMe(m.from);const p=personFor(book,m.from);const cont=prev===m.from;prev=m.from;if(m.time)lastTime=m.time;
+  const tm=m.time?`<span class="tm">${esc(m.time)}${mine&&b.style!=='sms'?'<span class="tk">✓✓</span>':''}</span>`:(mine&&b.style!=='sms'?'<span class="tm"><span class="tk">✓✓</span></span>':'');
+  return `<div class="msg ${mine?'me':'them'} ${cont?'cont':''}">${group&&!mine&&!cont?`<span class="from" style="color:${p.color}">${esc(p.name.split(' ')[0])}</span>`:''}${md(m.text).replace(/\n/g,'<br>')}${tm}</div>`}).join('');
+ if(b.style==='sms')return `<div class="chat sms" ${`data-b="${i}"`}><div class="head">${avatarHTML(headP,'sm')}<b>${esc(b.title||headP.name)}</b></div><div class="msgs">${rows}${lastTime?`<div class="stamp">${esc(lastTime)}</div>`:''}</div></div>`;
+ return `<div class="chat" data-b="${i}"><div class="head">${avatarHTML(headP,'sm')}<div style="min-width:0"><b>${esc(b.title||headP.name)}</b><small>${group?esc(people.concat(b.me?['você']:[]).join(', ')):'online'}</small></div></div><div class="msgs">${rows}</div></div>`}
+function instaHTML(b,i,book){const p=personFor(book,b.user);
+ return `<div class="post ig" data-b="${i}"><div class="ph"><span class="ring">${avatarHTML(p,'sm')}</span><b>${esc(b.user)}</b></div><div class="photo">${b.photo?esc(b.photo):'📷'}</div>
+ <div class="acts">${IC.heart}${IC.note}${IC.send}</div><div class="bd">${b.likes?`<p><b>${esc(b.likes)} curtidas</b></p>`:''}${b.caption?`<p><b>${esc(b.user)}</b> ${md(b.caption)}</p>`:''}${b.comments.map(c=>`<p class="cm"><b style="color:var(--ink)">${esc(c.from)}</b> ${md(c.text)}</p>`).join('')}</div></div>`}
+function tweetHTML(b,i,book){const p=personFor(book,b.name);
+ return `<div class="post tw" data-b="${i}"><div class="ph">${avatarHTML(p,'sm')}<div class="hd"><b>${esc(b.name)}</b> <small>${esc(b.handle)}</small></div></div><div class="tx">${md(b.text)}</div>
+ ${b.likes||b.rts?`<div class="stats">${b.rts?`<span><b>${esc(b.rts)}</b> reposts</span>`:''}${b.likes?`<span><b>${esc(b.likes)}</b> curtidas</span>`:''}</div>`:''}
+ ${b.replies.map(r=>{const q=personFor(book,r.from);return `<div class="rp">${avatarHTML(q,'sm')}<div><b>${esc(r.from)}</b><div>${md(r.text)}</div></div></div>`}).join('')}</div>`}
+
+function renderChapter(ch,startBlock,atEnd){const b=R.book;R.ch=ch;const c=b.chapters[ch];const content=$('#content');
+ const m=String(c.title).match(/^((?:cap[ií]tulo|chapter)\s+[\wÀ-ú]+)\s*[:.–—-]\s*(.+)$/i);let lbl,ttl;
+ if(m){lbl=m[1];ttl=m[2]}else if(c.sub){lbl=c.title;ttl=c.sub}else if(/^(cap[ií]tulo|chapter)/i.test(c.title)){lbl='';ttl=c.title}else{lbl='Capítulo '+(ch+1);ttl=c.title}
+ content.innerHTML=`<div class="chtitle">${lbl?`<div class="lbl">${esc(plain(lbl))}</div>`:''}<h1>${md(ttl)}</h1><div class="orn">❀</div></div>`+
+  c.blocks.map((x,i)=>blockHTML(x,i,b)).join('')+
+  `<div class="chend">${ch<b.chapters.length-1?`fim do capítulo ${ch+1}<br><button class="btn primary sm" id="r-next">Próximo: ${esc(plain(b.chapters[ch+1].title))}</button>`:`<div style="font-family:var(--f-display);font-size:1.4em;color:var(--accent)">❀</div>você chegou ao fim${b.kind==='fanfic'?' (por enquanto)':''}<br><button class="btn sm" id="r-end">Voltar para o livro</button>`}</div>`;
+ const fp=content.querySelector('p.tx');if(fp)fp.classList.add('first');
+ applyHighlights();
+ $('#r-ttl').textContent=plain(c.title);
+ if($('#r-next'))$('#r-next').onclick=e=>{e.stopPropagation();renderChapter(ch+1,0)};
+ if($('#r-end'))$('#r-end').onclick=e=>{e.stopPropagation();go('livro')};
+ const after=()=>{layout();if(atEnd)goPage(R.pages-1,true);else goBlock(startBlock||0,true)};
+ after();(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{if(R.ch===ch){const keep=atEnd?null:currentBlock();layout();if(atEnd)goPage(R.pages-1,true);else goBlock(keep??startBlock??0,true)}});
+}
+function layout(){applyReaderStyle();const c=$('#content');if(SET.mode==='page'){const g=2*R.marg;R.pages=Math.max(1,Math.round((c.scrollWidth+g)/R.pageW));$('#r-slider').max=R.pages-1}else{R.pages=1;$('#r-slider').max=1000}}
+function blockEls(){return $$('#content [data-b]')}
+function pageOfEl(el){const c=$('#content');const cr=c.getBoundingClientRect();const r=el.getBoundingClientRect();return Math.max(0,Math.min(R.pages-1,Math.floor((r.left-cr.left+R.pageW*0.05)/R.pageW)))}
+function goBlock(bi,instant){const el=$(`#content [data-b="${bi}"]`);if(SET.mode==='page'){goPage(el?pageOfEl(el):0,instant)}else{const vp=$('#vp');vp.scrollTop=el&&bi>0?el.offsetTop-12:0;updatePos()}}
+function goPage(p,instant){const c=$('#content');R.page=Math.max(0,Math.min(R.pages-1,p));if(instant){c.style.transition='none';requestAnimationFrame(()=>c.style.transition='')}c.style.transform=`translateX(${-R.page*R.pageW}px)`;updatePos()}
+function currentBlock(){const els=blockEls();if(SET.mode==='page'){for(const el of els){if(pageOfEl(el)>=R.page)return +el.dataset.b}return els.length?+els[els.length-1].dataset.b:0}
+ const vp=$('#vp');const top=vp.getBoundingClientRect().top;for(const el of els){if(el.getBoundingClientRect().bottom>top+4)return +el.dataset.b}return 0}
+function updatePos(){const b=R.book;if(!b)return;const n=b.chapters.length;let frac;
+ if(SET.mode==='page'){frac=R.pages>1?R.page/(R.pages-1):1;$('#r-pos').textContent=`Cap. ${R.ch+1} · pág. ${R.page+1} de ${R.pages}`;$('#r-pg').textContent=`${R.page+1}/${R.pages}`;$('#r-slider').value=R.page;
+  const left=R.pages-1-R.page;$('#r-pct').textContent=left?`${left} pág. até o fim do capítulo`:'última página do capítulo'}
+ else{const vp=$('#vp');frac=vp.scrollHeight>vp.clientHeight?vp.scrollTop/(vp.scrollHeight-vp.clientHeight):1;$('#r-pos').textContent=`Cap. ${R.ch+1} de ${n}`;$('#r-pg').textContent=Math.round(frac*100)+'%';$('#r-slider').value=Math.round(frac*1000);$('#r-pct').textContent=''}
+ const pct=(R.ch+Math.min(1,frac))/n;
+ $('#r-pct').textContent=($('#r-pct').textContent?$('#r-pct').textContent+' · ':'')+Math.round(pct*100)+'%';
+ b.progress={ch:R.ch,b:currentBlock(),pct};saveBook(b,800);
+ const bm=pageBookmark();$('#r-ear').hidden=!bm;$('#r-bm').innerHTML=bm?IC.bmf:IC.bm}
+function nextPage(){if(SET.mode!=='page')return;if(R.page<R.pages-1)goPage(R.page+1);else if(R.ch<R.book.chapters.length-1)renderChapter(R.ch+1,0);else toast('Fim! ❀')}
+function prevPage(){if(SET.mode!=='page')return;if(R.page>0)goPage(R.page-1);else if(R.ch>0)renderChapter(R.ch-1,0,true)}
+function toggleUI(force){const r=$('#reader');const hide=force!==undefined?force:!r.classList.contains('ui-hidden');r.classList.toggle('ui-hidden',hide)}
+function bindReaderInput(){const vp=$('#vp');let tx=0,ty=0,tt=0,swiped=false;
+ vp.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=Date.now();swiped=false},{passive:true});
+ vp.addEventListener('touchend',e=>{if(SET.mode!=='page')return;const t=e.changedTouches[0];const dx=t.clientX-tx,dy=t.clientY-ty;if(hasSelection())return;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3&&Date.now()-tt<700){swiped=true;dx<0?nextPage():prevPage()}},{passive:true});
+ vp.addEventListener('click',e=>{if(swiped){swiped=false;return}if(hasSelection())return;
+  const mk=e.target.closest('mark.hl');if(mk){sheetHighlight(mk.dataset.h);return}
+  if(e.target.closest('button,a'))return;
+  const x=e.clientX/innerWidth;if(SET.mode==='page'&&x<0.3){toggleUI(true);prevPage()}else if(SET.mode==='page'&&x>0.7){toggleUI(true);nextPage()}else toggleUI()});
+ let st;vp.addEventListener('scroll',()=>{if(SET.mode!=='page'){clearTimeout(st);st=setTimeout(updatePos,120)}},{passive:true});
+ document.onkeydown=e=>{if($('#reader').hidden||document.querySelector('.overlay'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){if(SET.mode==='page'){e.preventDefault();nextPage()}}else if(e.key==='ArrowLeft'||e.key==='PageUp'){if(SET.mode==='page'){e.preventDefault();prevPage()}}else if(e.key==='Escape')toggleUI()};
+ document.onselectionchange=()=>{clearTimeout(R.selT);R.selT=setTimeout(onSelection,180)};
+}
+let resizeT;addEventListener('resize',()=>{if($('#reader').hidden||!R.book)return;clearTimeout(resizeT);const keep=currentBlock();resizeT=setTimeout(()=>{layout();goBlock(keep,true)},150)});
+
+/* ---- seleção e grifos ---- */
+function hasSelection(){const s=getSelection();return s&&!s.isCollapsed&&String(s).trim().length>0}
+function textOffset(el,node,off){const r=document.createRange();r.selectNodeContents(el);try{r.setEnd(node,off)}catch(e){return 0}return r.toString().length}
+function selectionSegments(){const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;const rg=s.getRangeAt(0);const content=$('#content');if(!content||!content.contains(rg.commonAncestorContainer))return null;
+ const segs=[];for(const el of $$('#content .tx[data-b]')){if(!rg.intersectsNode(el))continue;const len=el.textContent.length;
+  const st=el.contains(rg.startContainer)?textOffset(el,rg.startContainer,rg.startOffset):0;const en=el.contains(rg.endContainer)?textOffset(el,rg.endContainer,rg.endOffset):len;
+  if(en>st)segs.push({b:+el.dataset.b,s:st,e:en,text:el.textContent.slice(st,en)})}
+ return segs.length?segs:null}
+function onSelection(){const bar=$('#selbar');if(!bar)return;const segs=selectionSegments();if(!segs){if(!R.selKeep)bar.hidden=true;return}R.selSegs=segs;showSelbar()}
+function showSelbar(tcMode){const bar=$('#selbar');
+ bar.innerHTML=tcMode?`<div class="row">${['rosa','roxo','verde','azul','laranja'].map(c=>`<button class="tdot ${c}" data-tc="${c}" aria-label="Letra ${c}">A</button>`).join('')}<button class="selbtn" data-act="back">Voltar</button></div>`
+ :`<div class="row">${['amarelo','rosa','lilas','menta','azul'].map(c=>`<button class="dot ${c}" data-hl="${c}" aria-label="Grifar ${c}"></button>`).join('')}</div>
+ <div class="row"><button class="selbtn" data-act="tc">${IC.aa} Cor da letra</button><button class="selbtn" data-act="note">${IC.note} Nota</button><button class="selbtn" data-act="copy">${IC.copy} Copiar</button></div>`;
+ bar.hidden=false;
+ $$('button',bar).forEach(btn=>{btn.addEventListener('pointerdown',e=>e.preventDefault());btn.onclick=e=>{e.stopPropagation();const segs=R.selSegs;if(!segs)return;
+  if(btn.dataset.hl){addHighlight(segs,{color:btn.dataset.hl});endSel()}
+  else if(btn.dataset.tc){addHighlight(segs,{tc:btn.dataset.tc});endSel()}
+  else if(btn.dataset.act==='tc')showSelbar(true);
+  else if(btn.dataset.act==='back')showSelbar(false);
+  else if(btn.dataset.act==='copy'){copyText(segs.map(s=>s.text).join('\n'));endSel()}
+  else if(btn.dataset.act==='note'){const id=addHighlight(segs,{color:'amarelo'});endSel();sheetHighlight(id,true)}}})}
+function endSel(){try{getSelection().removeAllRanges()}catch(e){}R.selSegs=null;const bar=$('#selbar');if(bar)bar.hidden=true}
+function addHighlight(segs,o){const b=R.book;const ch=b.chapters[R.ch].id;const g=uid();let first=null;
+ for(const s of segs){const h={id:uid(),g,ch,b:s.b,s:s.s,e:s.e,text:s.text,color:o.color||null,tc:o.tc||null,note:'',created:Date.now()};if(!first)first=h.id;b.highlights.push(h)}
+ saveBook(b);const keep=R.page;applyHighlights();if(SET.mode==='page')goPage(keep,true);return first}
+function applyHighlights(){const b=R.book;const ch=b.chapters[R.ch].id;
+ $$('#content mark.hl').forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()});
+ for(const h of b.highlights.filter(h=>h.ch===ch)){const el=$(`#content .tx[data-b="${h.b}"]`);if(el)wrapRange(el,h)}}
+function wrapRange(el,h){const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let pos=0,n;while(n=walker.nextNode()){nodes.push([n,pos,pos+n.nodeValue.length]);pos+=n.nodeValue.length}
+ const lead=(b=>b.highlights.find(x=>(x.g||x.id)===(h.g||h.id)))(R.book)||h;
+ for(const [node,a,z] of nodes){const s=Math.max(h.s,a),e=Math.min(h.e,z);if(e<=s)continue;let target=node;
+  if(e-a<node.nodeValue.length)target.splitText(e-a);if(s-a>0)target=target.splitText(s-a);
+  const mk=document.createElement('mark');mk.className='hl'+(h.color?' bg-'+h.color:' tc-only')+(h.tc?' tc-'+h.tc:'')+(lead.note?' has-note':'');mk.dataset.h=h.id;target.parentNode.insertBefore(mk,target);mk.appendChild(target)}}
+function sheetHighlight(id,focusNote){const b=R.book;const h=b.highlights.find(x=>x.id===id);if(!h)return;const grp=b.highlights.filter(x=>(x.g||x.id)===(h.g||h.id));const lead=grp[0];
+ const o=sheet(`<h2>Grifo</h2><div class="note" style="--hlc:${lead.color?HLVAR[lead.color]:TCVAR[lead.tc]}"><q>${esc(grp.map(x=>x.text).join(' '))}</q></div>
+ <label>Cor do grifo</label><div class="row">${['amarelo','rosa','lilas','menta','azul'].map(c=>`<button class="dot ${c} ${lead.color===c?'on':''}" data-hl="${c}" aria-label="${c}"></button>`).join('')}<button class="selbtn" data-hl="">Sem fundo</button></div>
+ <label>Cor da letra</label><div class="row">${['rosa','roxo','verde','azul','laranja'].map(c=>`<button class="tdot ${c} ${lead.tc===c?'on':''}" data-tc="${c}">A</button>`).join('')}<button class="selbtn" data-tc="">Normal</button></div>
+ <label for="hl-n">Comentário</label><textarea id="hl-n" placeholder="O que você achou desse trecho?">${esc(lead.note)}</textarea>
+ <div class="foot" style="justify-content:space-between"><button class="btn danger" id="hl-del">Apagar grifo</button><div class="row"><button class="btn" id="hl-cp">${IC.copy} Copiar</button><button class="btn primary" id="hl-ok">Salvar</button></div></div>`);
+ let color=lead.color,tc=lead.tc;
+ $$('[data-hl]',o).forEach(x=>x.onclick=()=>{color=x.dataset.hl||null;if(!color&&!tc)tc='rosa';$$('[data-hl]',o).forEach(y=>y.classList.toggle('on',y===x&&!!color))});
+ $$('[data-tc]',o).forEach(x=>x.onclick=()=>{tc=x.dataset.tc||null;$$('[data-tc]',o).forEach(y=>y.classList.toggle('on',y===x&&!!tc))});
+ if(focusNote)setTimeout(()=>$('#hl-n',o).focus(),50);
+ const keep=R.page;const done=()=>{saveBook(b);applyHighlights();if(SET.mode==='page')goPage(keep,true);o.close()};
+ $('#hl-ok',o).onclick=()=>{const note=$('#hl-n',o).value.trim();grp.forEach((x,i)=>{x.color=color;x.tc=tc;x.note=i===0?note:''});if(!color&&!tc)grp.forEach(x=>x.color='amarelo');done()};
+ $('#hl-cp',o).onclick=()=>copyText(grp.map(x=>x.text).join(' '));
+ $('#hl-del',o).onclick=()=>{b.highlights=b.highlights.filter(x=>!grp.includes(x));done()}}
+
+/* ---- marcadores ---- */
+function pageBookmark(){const b=R.book;const chId=b.chapters[R.ch].id;const bms=b.bookmarks.filter(x=>x.ch===chId);if(!bms.length)return null;
+ if(SET.mode==='page')return bms.find(x=>{const el=$(`#content [data-b="${x.b}"]`);return el&&pageOfEl(el)===R.page})||null;
+ const cb=currentBlock();return bms.find(x=>Math.abs(x.b-cb)<=1)||null}
+function toggleBookmark(){const b=R.book;const ex=pageBookmark();if(ex){b.bookmarks=b.bookmarks.filter(x=>x!==ex);toast('Marcador removido')}
+ else{const bi=currentBlock();const blk=b.chapters[R.ch].blocks[bi];b.bookmarks.push({id:uid(),ch:b.chapters[R.ch].id,b:bi,text:plain(blk&&blk.x||'').slice(0,120),created:Date.now()});toast('Página marcada')}saveBook(b);updatePos()}
+
+/* ---- painéis do leitor ---- */
+function sheetTOC(){const b=R.book;const o=sheet(`<h2>Capítulos</h2><div class="toc">${b.chapters.map((c,i)=>`<a href="#ler" data-i="${i}" class="${i===R.ch?'on':''}"><span style="width:24px;color:var(--accent)">${i+1}</span><span>${esc(plain(c.title))}${c.sub?' · '+esc(c.sub):''}</span></a>`).join('')}</div>`);
+ $$('[data-i]',o).forEach(a=>a.onclick=e=>{e.preventDefault();o.close();renderChapter(+a.dataset.i,0);toggleUI(true)})}
+function sheetNotes(){const b=R.book;let tab='grifos',filter='';
+ const o=sheet(`<h2>Grifos e marcadores</h2><div class="tabs seg"><button data-t="grifos" class="on">Grifos</button><button data-t="marc">Marcadores</button></div><div id="nf"></div><div id="nl"></div>`);
+ const draw=()=>{$('#nf',o).innerHTML=tab==='grifos'?`<div class="chips"><button class="chip ${filter?'':'on'}" data-f="">Todos</button>${['amarelo','rosa','lilas','menta','azul'].map(c=>`<button class="chip ${filter===c?'on':''}" data-f="${c}"><span class="dot ${c}" style="display:inline-block;width:12px;height:12px;vertical-align:-1px;border:0"></span></button>`).join('')}<button class="chip ${filter==='nota'?'on':''}" data-f="nota">Com nota</button></div>`:'';
+  $('#nl',o).innerHTML=tab==='grifos'?notesHTML(b,filter):(b.bookmarks.length?`<div class="notes-list">${[...b.bookmarks].sort((x,y)=>chIndex(b,x.ch)-chIndex(b,y.ch)||x.b-y.b).map(m=>`<button class="note" data-m="${m.id}"><b>${esc(plain(b.chapters[chIndex(b,m.ch)]?.title||''))}</b><div class="nt">${esc(m.text||'…')}</div><small>${fmtDate(m.created)}</small></button>`).join('')}</div>`:'<p class="hint">Toque no ícone de marcador no topo para marcar a página.</p>');
+  $$('[data-f]',o).forEach(x=>x.onclick=()=>{filter=x.dataset.f;draw()});
+  $$('.note[data-h]',o).forEach(x=>x.onclick=()=>{const h=b.highlights.find(h=>h.id===x.dataset.h);o.close();renderChapter(chIndex(b,h.ch),h.b);toggleUI(true)});
+  $$('.note[data-m]',o).forEach(x=>x.onclick=()=>{const m=b.bookmarks.find(h=>h.id===x.dataset.m);o.close();renderChapter(chIndex(b,m.ch),m.b);toggleUI(true)})};
+ $$('[data-t]',o).forEach(x=>x.onclick=()=>{tab=x.dataset.t;$$('[data-t]',o).forEach(y=>y.classList.toggle('on',y===x));draw()});draw()}
+function sheetLook(){const o=sheet(`<h2>Letra e aparência</h2>
+ <label>Fonte</label><div class="fonts">${Object.keys(FONTS).map(f=>`<button data-font="${f}" class="${SET.font===f?'on':''}" style="font-family:${FONTS[f].replace(/"/g,"'")}">${f==='Atkinson'?'Atkinson':f}</button>`).join('')}</div>
+ <label for="lk-s">Tamanho da letra</label><div class="stepper"><button class="btn sm" data-d="-1" aria-label="Diminuir">A−</button><input type="range" id="lk-s" min="13" max="34" value="${SET.size}"><button class="btn sm" data-d="1" aria-label="Aumentar">A+</button><output id="lk-so">${SET.size}</output></div>
+ <label for="lk-l">Espaço entre linhas</label><div class="stepper"><input type="range" id="lk-l" min="1.2" max="2.2" step="0.05" value="${SET.lh}"><output id="lk-lo">${SET.lh}</output></div>
+ <label for="lk-m">Margens</label><div class="stepper"><input type="range" id="lk-m" min="10" max="60" value="${SET.margin}"><output id="lk-mo">${SET.margin}</output></div>
+ <label>Alinhamento</label><div class="seg" id="lk-a"><button data-a="justify" class="${SET.align==='justify'?'on':''}">Justificado</button><button data-a="left" class="${SET.align==='left'?'on':''}">À esquerda</button></div>
+ <label>Como passar as páginas</label><div class="seg" id="lk-p"><button data-p="page" class="${SET.mode==='page'?'on':''}">Virar páginas</button><button data-p="scroll" class="${SET.mode==='scroll'?'on':''}">Rolar</button></div>
+ <label>Tema</label>${themeButtons()}
+ <div class="foot"><button class="btn primary" data-close>Pronto</button></div>`);
+ const re=()=>{const keep=currentBlock();layout();goBlock(keep,true);saveSettings()};
+ $$('[data-font]',o).forEach(x=>x.onclick=()=>{SET.font=x.dataset.font;$$('[data-font]',o).forEach(y=>y.classList.toggle('on',y===x));re();(document.fonts?document.fonts.ready:Promise.resolve()).then(re)});
+ const s=$('#lk-s',o);s.oninput=()=>{SET.size=+s.value;$('#lk-so',o).textContent=s.value;re()};
+ $$('[data-d]',o).forEach(x=>x.onclick=()=>{s.value=Math.max(13,Math.min(34,SET.size+ +x.dataset.d));s.oninput()});
+ const l=$('#lk-l',o);l.oninput=()=>{SET.lh=+l.value;$('#lk-lo',o).textContent=l.value;re()};
+ const mm=$('#lk-m',o);mm.oninput=()=>{SET.margin=+mm.value;$('#lk-mo',o).textContent=mm.value;re()};
+ $$('#lk-a button',o).forEach(x=>x.onclick=()=>{SET.align=x.dataset.a;$$('#lk-a button',o).forEach(y=>y.classList.toggle('on',y===x));re()});
+ $$('#lk-p button',o).forEach(x=>x.onclick=()=>{const keep=currentBlock();SET.mode=x.dataset.p;$$('#lk-p button',o).forEach(y=>y.classList.toggle('on',y===x));layout();goBlock(keep,true);saveSettings()});
+ bindThemeButtons(o,()=>{})}
+
+/* ================= navegação ================= */
+function go(h){if(h==='')cur.book=cur.book;const target=h?'#'+h:'';if(location.hash===target||(!h&&!location.hash))route();else if(!h)history.pushState(null,'',location.pathname+location.search),route();else location.hash=h}
+function route(){const h=location.hash.slice(1);
+ if(h==='ler'&&R.book){buildReader();return}
+ if(h==='livro'&&cur.book){renderBook();return}
+ if(!$('#reader').hidden)closeReader(true);renderLibrary()}
+addEventListener('hashchange',route);
+addEventListener('popstate',()=>{if(!location.hash)route()});
+addEventListener('visibilitychange',()=>{if(document.hidden&&R.book)DB.put(R.book)});
+
+/* ================= exemplo inicial ================= */
+const SAMPLE=`# Capítulo 1: Café às três
+## MIA
+A cafeteria da faculdade fechava às dez, mas às três da tarde de uma terça-feira ela era o lugar mais barulhento do campus.
+Eu tinha conseguido a mesa do canto, a que fica perto da janela e longe da máquina de espresso que grita como uma chaleira.
+— Essa mesa é minha — disse uma voz atrás de mim.
+Virei devagar. Ele estava de moletom cinza, com um copo de café gelado numa mão e um livro de anatomia debaixo do braço.
+— Não tem seu nome nela — respondi.
+Ele apontou para o tampo. Lá estava, gravado com algo pontudo: *T.M. esteve aqui*.
+***
+Meu celular vibrou antes que eu pudesse pensar numa resposta inteligente.
+[whatsapp: As Caóticas | eu: Mia]
+-- Hoje --
+Bia (15:02): MIA. o cara de moletom cinza da biblioteca tá na cafeteria
+Bia (15:02): olha pra trás
+Mia (15:03): eu sei. ele tá na minha frente.
+Júlia (15:03): COMO ASSIM NA SUA FRENTE
+Mia (15:04): ele diz que a mesa é dele 🙄
+Bia (15:04): divide a mesa. é o destino.
+[/whatsapp]
+## THEO
+Ela digitava rápido, com um sorriso que tentava esconder atrás do copo.
+Eu já sabia quem ela era. Todo mundo sabia, depois daquele post.
+[instagram: mia.lendo]
+foto: uma pilha de livros de romance ao lado de um café com coração na espuma
+legenda: terça é dia de fingir que estou estudando ☕📚
+curtidas: 328
+comentário bia_oliveira: fingir é a palavra certa
+comentário theo.mar: o terceiro livro da pilha tem um final horrível
+[/instagram]
+Talvez eu não devesse ter comentado. Mas ela respondeu, e agora estava aqui.
+[tweet: Theo | @theo.mar]
+dividir a mesa da cafeteria com alguém que tem opiniões muito erradas sobre finais de livro. atualizações em breve
+curtidas: 41 | reposts: 3
+resposta Bia: ELA TÁ LENDO ISSO
+[/tweet]
+— Você vai sentar ou vai ficar me olhando? — ela perguntou, sem levantar os olhos do celular.
+Eu sentei.
+[personagens]
+Mia Duarte | protagonista | Estudante de Letras, 20 anos, cabelo cacheado, viciada em romances e em café com canela. Teimosa e engraçada.
+Theo Martins | protagonista | Estudante de Medicina, alto, sempre de moletom cinza. Calado, sarcástico, lê tudo o que a Mia posta.
+Bia Oliveira | melhor amiga da Mia | Fala em caps lock e acredita em destino.
+Júlia | amiga da Mia | A mais dramática do grupo.
+[/personagens]
+[tags: exemplo, enemies to lovers, universidade, slow burn]`;
+
+/* ================= início ================= */
+(async function init(){
+ await DB.open();
+ const s=await DB.get('settings');if(s)SET=Object.assign(SET,s);applyAppTheme();
+ BOOKS=await DB.all();
+ if(!BOOKS.length&&!(await DB.get('seeded'))){const b=newBookFrom(parseText(SAMPLE),{title:'Exemplo: Café às três',author:'história de exemplo (pode apagar)',synopsis:'Uma história curtinha para mostrar como ficam conversas de WhatsApp, posts e fichas de personagens.'});BOOKS.push(b);await saveBook(b);await DB.set('seeded',true)}
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ renderLibrary();
+ if('serviceWorker' in navigator&&/^https:/.test(location.protocol)&&!/claude|anthropic|claudeusercontent/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+})();
+</script>
+</body></html>
